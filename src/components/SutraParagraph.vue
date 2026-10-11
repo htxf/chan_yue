@@ -402,5 +402,3 @@ function getLineChunks(chars) {
   .sutra-paragraph { padding: 22px 12px; }
 }
 </style>
-}
-</style>
