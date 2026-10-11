@@ -161,8 +161,8 @@ const CHUNK_BREAK_PUNCT = new Set(['、', '，', '。', '；', '！', '？', '�
 
 /**
  * 语义意群包裹算法 (Semantic Phrase Chunking)
- * 将字标物理单元按经文句读/停顿意群（如“若卵生、”、“若胎生、”、“若化生；”）聚合为不可分割的语义块
- * 彻底根治“若”落在行尾、“化生；”掉到下一行的孤字与语意断裂问题
+ * 仅在经文出现天然标点句读（如“若卵生、”、“须陀洹能作是念：”、“我得须陀洹果不？”）处切分语义块
+ * 绝不在无标点的完整词句（如“我得须陀洹果不？”）中间机械按字数切断，杜绝“果”与“不”之间出现异常空格
  */
 function getLineChunks(chars) {
   const units = getLineUnits(chars)
@@ -178,8 +178,8 @@ function getLineChunks(chars) {
     const trailing = u.trailing || ''
     const hasBreakPunct = Array.from(trailing).some(ch => CHUNK_BREAK_PUNCT.has(ch))
 
-    // 当遇到顿号、逗号、句号、分号、冒号等自然停顿，或单个无标点意群达到 5 个汉字时切分语义块
-    if (hasBreakPunct || curChunk.length >= 6 || i === units.length - 1) {
+    // 仅在遇到顿号、逗号、句号、分号、冒号、问号、感叹号等自然停顿，或极长无标点短语（>=16字）或行尾时切分
+    if (hasBreakPunct || curChunk.length >= 16 || i === units.length - 1) {
       chunks.push({ units: curChunk })
       curChunk = []
     }
@@ -265,7 +265,7 @@ function getLineChunks(chars) {
   justify-content: flex-start;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 4px 10px; /* 语义词组之间留出舒适的呼吸间隔，自然换行 */
+  gap: 4px 6px; /* 紧凑自然的词组行间距，绝不产生异常大空格 */
   line-height: 2.15;
   margin-bottom: 8px;
   /* 呼吸过渡：opacity + text-shadow 同步渐变，绝不闪烁 */
