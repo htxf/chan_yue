@@ -108,23 +108,23 @@ const rawTitleText = computed(() => {
 
 <style scoped>
 .sutra-header {
-  padding: 88px 20px 36px;
+  padding: 56px 20px 24px;
   text-align: center;
   animation: headerFadeIn 1.2s ease both;
 }
 
 .sutra-header.is-subsequent {
-  padding: 80px 20px 32px;
+  padding: 48px 20px 20px;
 }
 
 /* 卷首全经总题 */
 .book-grand-title {
   font-family: 'Noto Serif SC', 'SimSun', serif;
   font-weight: 700;
-  font-size: 26px;
-  letter-spacing: 8px;
+  font-size: 24px;
+  letter-spacing: 3px;
   color: var(--text-primary);
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   line-height: 1.8;
   display: flex;
   justify-content: center;
@@ -132,7 +132,7 @@ const rawTitleText = computed(() => {
   gap: 2px;
 }
 
-.book-grand-title ruby { margin-right: 4px; }
+.book-grand-title ruby { margin: 0 2px; }
 .book-grand-title rt {
   font-family: var(--font-pinyin);
   font-size: 11.5px;
@@ -148,15 +148,15 @@ const rawTitleText = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
-  padding: 3px 14px;
+  margin-bottom: 12px;
+  padding: 3px 12px;
   border-radius: 9999px;
   background: rgba(212, 165, 116, 0.06);
   border: 1px solid rgba(212, 165, 116, 0.16);
   color: var(--gold);
   font-family: 'Noto Serif SC', serif;
-  font-size: 12.5px;
-  letter-spacing: 2.5px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
   opacity: 0.85;
 }
 
@@ -164,10 +164,10 @@ const rawTitleText = computed(() => {
 .chapter-hero-title {
   font-family: 'Noto Serif SC', 'SimSun', serif;
   font-weight: 900;
-  font-size: 30px;
-  letter-spacing: 8px;
+  font-size: 28px;
+  letter-spacing: 3px;
   color: var(--gold);
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   line-height: 1.8;
   display: flex;
   justify-content: center;
@@ -177,14 +177,14 @@ const rawTitleText = computed(() => {
 }
 
 .first-chapter-hero {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
-.chapter-hero-title ruby { margin-right: 6px; }
+.chapter-hero-title ruby { margin: 0 3px; }
 
 .chapter-hero-title rt {
   font-family: var(--font-pinyin);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 400;
   color: var(--gold);
   opacity: 0.85;

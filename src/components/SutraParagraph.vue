@@ -109,7 +109,6 @@ const TRAILING_PUNCT = new Set(['，', '。', '、', '：', '；', '？', '！',
 
 /**
  * 将行内字符与标点组合为不可拆分的字标物理单元 (GlyphUnit)
- * 彻底杜绝手机小屏幕上标点被挤到下一行开头或独立成行的不友好现象
  */
 function getLineUnits(chars) {
   if (!chars || chars.length === 0) return []
@@ -157,6 +156,41 @@ function getLineUnits(chars) {
 
   return units
 }
+
+const CHUNK_BREAK_PUNCT = new Set(['、', '，', '。', '；', '！', '？', '：', '”', '’', '』', '」', '》', '—'])
+
+/**
+ * 语义意群包裹算法 (Semantic Phrase Chunking)
+ * 将字标物理单元按经文句读/停顿意群（如“若卵生、”、“若胎生、”、“若化生；”）聚合为不可分割的语义块
+ * 彻底根治“若”落在行尾、“化生；”掉到下一行的孤字与语意断裂问题
+ */
+function getLineChunks(chars) {
+  const units = getLineUnits(chars)
+  if (!units || units.length === 0) return []
+
+  const chunks = []
+  let curChunk = []
+
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i]
+    curChunk.push(u)
+
+    const trailing = u.trailing || ''
+    const hasBreakPunct = Array.from(trailing).some(ch => CHUNK_BREAK_PUNCT.has(ch))
+
+    // 当遇到顿号、逗号、句号、分号、冒号等自然停顿，或单个无标点意群达到 5 个汉字时切分语义块
+    if (hasBreakPunct || curChunk.length >= 6 || i === units.length - 1) {
+      chunks.push({ units: curChunk })
+      curChunk = []
+    }
+  }
+
+  if (curChunk.length > 0) {
+    chunks.push({ units: curChunk })
+  }
+
+  return chunks
+}
 </script>
 
 <template>
@@ -175,8 +209,17 @@ function getLineUnits(chars) {
         'line-dim':    mode === 'listening' && activeLineIndex !== li,
       }"
     >
-      <template v-for="(unit, ui) in getLineUnits(line.chars)" :key="ui">
-        <span class="sutra-glyph-unit">
+      <!-- 语义意群块 (Semantic Chunk)：确保经文短语同生共进，换行绝不拆词 -->
+      <span
+        v-for="(chunk, ci) in getLineChunks(line.chars)"
+        :key="ci"
+        class="sutra-semantic-chunk"
+      >
+        <span
+          v-for="(unit, ui) in chunk.units"
+          :key="ui"
+          class="sutra-glyph-unit"
+        >
           <span v-if="unit.leading" class="sutra-punct leading">{{ unit.leading }}</span>
           <ruby v-if="unit.char.pinyin" class="sutra-char">
             {{ unit.char.text }}<rt>{{ unit.char.pinyin }}</rt>
@@ -184,7 +227,7 @@ function getLineUnits(chars) {
           <span v-else class="sutra-char">{{ unit.char.text }}</span>
           <span v-if="unit.trailing" class="sutra-punct trailing">{{ unit.trailing }}</span>
         </span>
-      </template>
+      </span>
     </div>
   </div>
 </template>
@@ -220,10 +263,11 @@ function getLineUnits(chars) {
 .sutra-line {
   display: flex;
   justify-content: flex-start;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 2px 4px;
-  line-height: 2.3;
-  margin-bottom: 6px;
+  gap: 4px 10px; /* 语义词组之间留出舒适的呼吸间隔，自然换行 */
+  line-height: 2.15;
+  margin-bottom: 8px;
   /* 呼吸过渡：opacity + text-shadow 同步渐变，绝不闪烁 */
   transition: opacity 0.8s ease-in-out,
               text-shadow 0.8s ease-in-out;
@@ -245,13 +289,23 @@ function getLineUnits(chars) {
                0 0 28px rgba(212, 165, 116, 0.22);
 }
 
+/* ===== 语义意群块 (Semantic Chunk) ===== */
+.sutra-semantic-chunk {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap; /* 核心铁律：短语意群（如“若卵生、”、“若化生；”）整体包裹，绝不孤字折行 */
+  align-items: baseline;
+  gap: 0 4px; /* 词内汉字亲密聚拢，符合格式塔视觉亲密度原则 */
+  flex-shrink: 0;
+}
+
 /* ===== 字符样式 ===== */
 .sutra-char {
   font-family: 'Noto Serif SC', 'SimSun', serif;
   font-weight: 700;
-  font-size: 28px;
+  font-size: 26px;
   color: var(--text-primary);
-  letter-spacing: 2px;
+  letter-spacing: 0.5px; /* 去除夸张过散的字距，回归凝练古风 */
 }
 
 /* 禅听模式激活行：字色提亮为温暖金砂 */
@@ -269,9 +323,9 @@ function getLineUnits(chars) {
 .sutra-char rt {
   font-family: var(--font-pinyin);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-primary);
-  padding-bottom: 4px;
+  padding-bottom: 3px;
   letter-spacing: 0;
   transition: color 0.8s ease-in-out;
 }
@@ -289,14 +343,14 @@ function getLineUnits(chars) {
 .sutra-glyph-unit {
   display: inline-flex;
   align-items: baseline;
-  white-space: nowrap; /* 核心铁律：汉字与前后附丽标点同生共进，绝对杜绝被折行拆散 */
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
 /* 标点光学微排印：收紧过宽空白，避免小屏无意义断行 */
 .sutra-punct {
   font-family: 'Noto Serif SC', 'SimSun', serif;
-  font-size: 24px;
+  font-size: 22px;
   color: var(--text-muted);
   opacity: 0.8;
   display: inline-block;
@@ -305,12 +359,12 @@ function getLineUnits(chars) {
 }
 
 .sutra-punct.leading {
-  margin-right: -2px;
+  margin-right: 1px;
 }
 
 .sutra-punct.trailing {
-  margin-left: 1px;
-  margin-right: -4px; /* 标点右侧留白光学压缩，提升每行排字密度 */
+  margin-left: 0;
+  margin-right: -2px; /* 标点右侧留白光学压缩，提升每行排字密度 */
 }
 
 .sutra-line.line-active .sutra-punct {
@@ -320,10 +374,11 @@ function getLineUnits(chars) {
 
 /* ===== 移动端 ===== */
 @media (max-width: 640px) {
-  .sutra-line    { gap: 2px 3px; line-height: 2.2; }
-  .sutra-char    { font-size: 21px; letter-spacing: 1px; }
+  .sutra-line    { gap: 3px 6px; line-height: 2.1; }
+  .sutra-semantic-chunk { gap: 0 2px; }
+  .sutra-char    { font-size: 20px; letter-spacing: 0.2px; }
   .sutra-char rt { font-size: 9px; padding-bottom: 2px; }
-  .sutra-punct   { font-size: 20px; }
+  .sutra-punct   { font-size: 18px; }
   .sutra-paragraph { padding: 10px 2px; }
 }
 

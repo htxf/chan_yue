@@ -49,7 +49,7 @@ const modes = [
   display: flex;
   justify-content: center;
   gap: 6px;
-  padding: 0 20px 36px;
+  padding: 0 20px 24px;
   animation: fadeIn 1s ease 0.5s both;
 }
 
