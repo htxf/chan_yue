@@ -534,13 +534,7 @@ function handleToggle() {
       class="transition-all duration-500 ease-out flex flex-col items-center sutra-view-container"
       style="backface-visibility: hidden; transform: translateZ(0);"
     >
-      <div v-if="bookMeta && chapterData" class="sutra-leaf-card">
-        <!-- 典雅古典角花饰纹 (Corner Ornaments) -->
-        <div class="leaf-corner corner-tl" aria-hidden="true"></div>
-        <div class="leaf-corner corner-tr" aria-hidden="true"></div>
-        <div class="leaf-corner corner-bl" aria-hidden="true"></div>
-        <div class="leaf-corner corner-br" aria-hidden="true"></div>
-
+      <div v-if="bookMeta && chapterData" class="sutra-main-flow">
         <!-- We only show header if it's the first chapter or if chapter has no title, but let's show the book title and chapter title -->
         <SutraHeader
           :title="bookMeta.title"
@@ -659,7 +653,7 @@ function handleToggle() {
   overflow-x: hidden;
 }
 
-/* ===== 大屏古典经折册页版心 (Scripture Leaf Panel) ===== */
+/* ===== 宽屏极简纯粹经卷流 (Borderless Zen Typography Stream) ===== */
 .sutra-view-container {
   width: 100%;
   min-height: 100vh;
@@ -668,13 +662,7 @@ function handleToggle() {
   z-index: 10;
 }
 
-@media (min-width: 768px) {
-  .sutra-view-container {
-    padding: 36px 24px 64px;
-  }
-}
-
-.sutra-leaf-card {
+.sutra-main-flow {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
@@ -683,81 +671,23 @@ function handleToggle() {
 }
 
 @media (min-width: 768px) {
-  .sutra-leaf-card {
+  .sutra-main-flow {
     max-width: 860px;
-    background: radial-gradient(circle at 50% 20%, rgba(26, 23, 33, 0.72) 0%, rgba(13, 12, 18, 0.88) 100%);
-    border: 1px solid rgba(212, 165, 116, 0.22);
-    border-radius: 20px;
-    box-shadow: 
-      0 24px 64px -12px rgba(0, 0, 0, 0.85),
-      inset 0 1px 0 rgba(255, 255, 255, 0.09),
-      0 0 100px -20px rgba(212, 165, 116, 0.08);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    padding: 16px 28px 36px;
+    padding: 10px 16px 36px;
   }
 }
 
 @media (min-width: 1200px) {
-  .sutra-leaf-card {
-    max-width: 960px;
-    padding: 24px 44px 44px;
-    border-color: rgba(212, 165, 116, 0.28);
-    box-shadow: 
-      0 32px 80px -16px rgba(0, 0, 0, 0.9),
-      inset 0 1.5px 0 rgba(212, 165, 116, 0.24),
-      inset 0 -1px 0 rgba(212, 165, 116, 0.1),
-      0 0 140px -30px rgba(212, 165, 116, 0.12);
+  .sutra-main-flow {
+    max-width: 980px;
+    padding: 16px 24px 44px;
   }
 }
 
 @media (min-width: 1600px) {
-  .sutra-leaf-card {
-    max-width: 1040px;
-    padding: 32px 56px 52px;
-  }
-}
-
-/* 古典经折四方回纹护角 (Corner Ornaments) */
-.leaf-corner {
-  display: none;
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-}
-
-@media (min-width: 768px) {
-  .leaf-corner {
-    display: block;
-  }
-  .corner-tl {
-    top: 10px;
-    left: 10px;
-    border-top: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-left: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-top-left-radius: 4px;
-  }
-  .corner-tr {
-    top: 10px;
-    right: 10px;
-    border-top: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-right: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-top-right-radius: 4px;
-  }
-  .corner-bl {
-    bottom: 10px;
-    left: 10px;
-    border-bottom: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-left: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-bottom-left-radius: 4px;
-  }
-  .corner-br {
-    bottom: 10px;
-    right: 10px;
-    border-bottom: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-right: 1.5px solid rgba(212, 165, 116, 0.5);
-    border-bottom-right-radius: 4px;
+  .sutra-main-flow {
+    max-width: 1060px;
+    padding: 20px 32px 52px;
   }
 }
 
