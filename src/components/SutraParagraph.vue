@@ -191,13 +191,43 @@ function getLineChunks(chars) {
 
   return chunks
 }
+
+/**
+ * 智能判定段落是否为古典诗偈（如四言、五言、七言偈颂）
+ */
+const isVerse = computed(() => {
+  const lines = props.paragraph?.lines
+  if (!lines || lines.length < 2) return false
+
+  const hanLengths = lines.map(l => {
+    return (l.chars || []).filter(c => c.text && c.text >= '\u4e00' && c.text <= '\u9fff').length
+  })
+
+  // 1. 标准四句/多句偈颂：4/5/7 言全部等长，行数 >= 4
+  if (lines.length >= 4 && new Set(hanLengths).size === 1 && (hanLengths[0] === 4 || hanLengths[0] === 5 || hanLengths[0] === 7)) {
+    return true
+  }
+
+  // 2. 带引言的偈颂（如“尔时，世尊而说偈言：”，后 4 行等长）
+  if (lines.length >= 5) {
+    const firstTxt = (lines[0].chars || []).map(c => c.text).join('')
+    if (firstTxt.includes('偈')) {
+      const rest = hanLengths.slice(1)
+      if (new Set(rest).size === 1 && (rest[0] === 4 || rest[0] === 5 || rest[0] === 7)) {
+        return true
+      }
+    }
+  }
+
+  return false
+})
 </script>
 
 <template>
   <div
     ref="paragraphEl"
     class="sutra-paragraph"
-    :class="[`mode-${mode}`, { active }]"
+    :class="[`mode-${mode}`, { active, 'is-verse': isVerse }]"
   >
     <div
       v-for="(line, li) in paragraph.lines"
@@ -259,10 +289,10 @@ function getLineChunks(chars) {
   transform: scale(1);
 }
 
-/* ===== 行级呼吸高亮 ===== */
+/* ===== 行级呼吸高亮与对齐 ===== */
 .sutra-line {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center; /* 默认中轴对称居中对齐，彻底消除大屏偏左空洞 */
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px 6px; /* 紧凑自然的词组行间距，绝不产生异常大空格 */
@@ -275,6 +305,30 @@ function getLineChunks(chars) {
 
 .sutra-line:last-child {
   margin-bottom: 0;
+}
+
+/* ===== 阅读模式：散文自然流式段落 (Natural Flowing Prose) ===== */
+.sutra-paragraph.mode-reading:not(.is-verse) {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-height: 2.35;
+}
+
+.sutra-paragraph.mode-reading:not(.is-verse) .sutra-line {
+  display: inline;
+  margin-bottom: 0;
+}
+
+.sutra-paragraph.mode-reading:not(.is-verse) .sutra-semantic-chunk {
+  display: inline-flex;
+  margin-right: 4px;
+}
+
+/* ===== 诗偈段落：中轴居中对仗 ===== */
+.sutra-paragraph.is-verse .sutra-line {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
 }
 
 /* 未激活行：半透明沉睡 */
