@@ -131,7 +131,7 @@
               "text": "："
             },
             {
-              "text": "「"
+              "text": "“"
             },
             {
               "text": "世",
@@ -257,7 +257,7 @@
         },
         {
           "lineStart": 20.26,
-          "lineEnd": 23.52,
+          "lineEnd": 26.74,
           "chars": [
             {
               "text": "脱",
@@ -312,13 +312,7 @@
             },
             {
               "text": "；"
-            }
-          ]
-        },
-        {
-          "lineStart": 23.52,
-          "lineEnd": 26.74,
-          "chars": [
+            },
             {
               "text": "若",
               "pinyin": "ruò",
@@ -689,7 +683,7 @@
         },
         {
           "lineStart": 43.42,
-          "lineEnd": 47.32,
+          "lineEnd": 48.8,
           "chars": [
             {
               "text": "劝",
@@ -771,13 +765,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 47.46,
-          "lineEnd": 48.8,
-          "chars": [
+            },
             {
               "text": "无",
               "pinyin": "wú",
@@ -812,7 +800,7 @@
           "lineEnd": 54.5,
           "chars": [
             {
-              "text": "「"
+              "text": "“"
             },
             {
               "text": "世",
@@ -1242,7 +1230,7 @@
         },
         {
           "lineStart": 71.04,
-          "lineEnd": 74.98,
+          "lineEnd": 78.42,
           "chars": [
             {
               "text": "乃",
@@ -1318,13 +1306,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 74.98,
-          "lineEnd": 78.42,
-          "chars": [
+            },
             {
               "text": "一",
               "pinyin": "yī",
@@ -1686,7 +1668,7 @@
         },
         {
           "lineStart": 92.88,
-          "lineEnd": 96.44,
+          "lineEnd": 99.753,
           "chars": [
             {
               "text": "若",
@@ -1765,13 +1747,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 96.44,
-          "lineEnd": 99.753,
-          "chars": [
+            },
             {
               "text": "广",
               "pinyin": "guǎng",
@@ -1842,7 +1818,7 @@
         },
         {
           "lineStart": 99.753,
-          "lineEnd": 104.16,
+          "lineEnd": 107.34,
           "chars": [
             {
               "text": "永",
@@ -1924,13 +1900,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 104.16,
-          "lineEnd": 107.34,
-          "chars": [
+            },
             {
               "text": "现",
               "pinyin": "xiàn",
@@ -1992,7 +1962,7 @@
           "lineEnd": 114.48,
           "chars": [
             {
-              "text": "「"
+              "text": "“"
             },
             {
               "text": "是",
@@ -2190,7 +2160,7 @@
         },
         {
           "lineStart": 118.26,
-          "lineEnd": 122.46,
+          "lineEnd": 124.0,
           "chars": [
             {
               "text": "慎",
@@ -2272,13 +2242,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 122.98,
-          "lineEnd": 124.0,
-          "chars": [
+            },
             {
               "text": "求",
               "pinyin": "qiú",
@@ -2716,7 +2680,7 @@
         },
         {
           "lineStart": 144.62,
-          "lineEnd": 148.04,
+          "lineEnd": 149.76,
           "chars": [
             {
               "text": "亦",
@@ -2783,13 +2747,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 148.52,
-          "lineEnd": 149.76,
-          "chars": [
+            },
             {
               "text": "晚",
               "pinyin": "wǎn",
@@ -2917,7 +2875,7 @@
         },
         {
           "lineStart": 154.26,
-          "lineEnd": 159.04,
+          "lineEnd": 160.42,
           "chars": [
             {
               "text": "各",
@@ -2999,13 +2957,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 159.04,
-          "lineEnd": 160.42,
-          "chars": [
+            },
             {
               "text": "更",
               "pinyin": "gèng",
@@ -3404,7 +3356,7 @@
         },
         {
           "lineStart": 178.64,
-          "lineEnd": 183.107,
+          "lineEnd": 185.88,
           "chars": [
             {
               "text": "乃",
@@ -3486,13 +3438,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 183.46,
-          "lineEnd": 185.88,
-          "chars": [
+            },
             {
               "text": "如",
               "pinyin": "rú",
@@ -3548,13 +3494,13 @@
               "text": "。"
             },
             {
-              "text": "」"
+              "text": "”"
             }
           ]
         },
         {
           "lineStart": 187.44,
-          "lineEnd": 190.48,
+          "lineEnd": 194.84,
           "chars": [
             {
               "text": "说",
@@ -3621,13 +3567,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 190.48,
-          "lineEnd": 194.84,
-          "chars": [
+            },
             {
               "text": "名",
               "pinyin": "míng",
@@ -3707,7 +3647,7 @@
         },
         {
           "lineStart": 195.16,
-          "lineEnd": 199.624,
+          "lineEnd": 203.28,
           "chars": [
             {
               "text": "化",
@@ -3792,13 +3732,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 200.06,
-          "lineEnd": 203.28,
-          "chars": [
+            },
             {
               "text": "问",
               "pinyin": "wèn",
@@ -3839,7 +3773,7 @@
               "text": "："
             },
             {
-              "text": "「"
+              "text": "“"
             },
             {
               "text": "大",
@@ -4025,7 +3959,7 @@
         },
         {
           "lineStart": 212.12,
-          "lineEnd": 217.22,
+          "lineEnd": 221.14,
           "chars": [
             {
               "text": "造",
@@ -4133,14 +4067,8 @@
               "text": "？"
             },
             {
-              "text": "」"
-            }
-          ]
-        },
-        {
-          "lineStart": 218.22,
-          "lineEnd": 221.14,
-          "chars": [
+              "text": "”"
+            },
             {
               "text": "地",
               "pinyin": "dì",
@@ -4169,7 +4097,7 @@
               "text": "："
             },
             {
-              "text": "「"
+              "text": "“"
             },
             {
               "text": "长",
@@ -4599,7 +4527,7 @@
           "lineEnd": 247.18,
           "chars": [
             {
-              "text": "「"
+              "text": "“"
             },
             {
               "text": "若",
@@ -4818,7 +4746,7 @@
         },
         {
           "lineStart": 254.3,
-          "lineEnd": 258.22,
+          "lineEnd": 259.7,
           "chars": [
             {
               "text": "七",
@@ -4900,13 +4828,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 258.6,
-          "lineEnd": 259.7,
-          "chars": [
+            },
             {
               "text": "生",
               "pinyin": "shēng",
@@ -5575,7 +5497,7 @@
         },
         {
           "lineStart": 293.3,
-          "lineEnd": 296.34,
+          "lineEnd": 298.78,
           "chars": [
             {
               "text": "念",
@@ -5642,13 +5564,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 296.52,
-          "lineEnd": 298.78,
-          "chars": [
+            },
             {
               "text": "与",
               "pinyin": "yǔ",
@@ -5971,10 +5887,10 @@
         },
         {
           "lineStart": 314.96,
-          "lineEnd": 319.68,
+          "lineEnd": 325.0,
           "chars": [
             {
-              "text": "「"
+              "text": "“"
             },
             {
               "text": "复",
@@ -6044,13 +5960,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 319.68,
-          "lineEnd": 323.84,
-          "chars": [
+            },
             {
               "text": "命",
               "pinyin": "mìng",
@@ -6131,13 +6041,7 @@
             },
             {
               "text": "，"
-            }
-          ]
-        },
-        {
-          "lineStart": 324.14,
-          "lineEnd": 325.0,
-          "chars": [
+            },
             {
               "text": "资",
               "pinyin": "zī",
@@ -6884,7 +6788,7 @@
               "text": "。"
             },
             {
-              "text": "」"
+              "text": "”"
             }
           ]
         },
