@@ -345,16 +345,26 @@ onMounted(async () => {
 })
 
 // 平滑滚动定位至索经命中语句并微光呼吸闪烁（最多重试3次应对移动端DOM挂载延迟）
+function stripDialogueQuotesAndSpace(str) {
+  return (str || '').replace(/[“”‘’「」『』\s]/g, '')
+}
+
+function getLinePlainText(el) {
+  const clone = el.cloneNode(true)
+  clone.querySelectorAll('rt').forEach((rt) => rt.remove())
+  return stripDialogueQuotesAndSpace(clone.textContent)
+}
+
 function scrollToHighlightedSnippet(rawNeedle, retries = 3) {
   if (!rawNeedle) return
-  const needle = decodeURIComponent(rawNeedle).trim()
+  const needle = stripDialogueQuotesAndSpace(decodeURIComponent(rawNeedle))
   if (!needle) return
 
   const attemptScroll = (remainingRetries) => {
     const allLines = document.querySelectorAll('.sutra-line')
     let matched = false
     for (const el of allLines) {
-      if (el.textContent.includes(needle)) {
+      if (getLinePlainText(el).includes(needle)) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' })
         el.classList.add('search-jump-flash')
         setTimeout(() => el.classList.remove('search-jump-flash'), 2500)

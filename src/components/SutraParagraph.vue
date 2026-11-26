@@ -103,9 +103,12 @@ watch([() => props.active, activeLineIndex], async ([isActive, lineIdx]) => {
   }
 })
 
+// 对话引号集合：依汉传大藏经精印注音本规范，渲染层剥离对话引号，保留书名号《》与句读标点
+const DIALOGUE_QUOTES = new Set(['“', '”', '‘', '’', '「', '」', '『', '』'])
+
 // 避头尾标点符号集合 (W3C CLReq 中文排版国际标准规范)
-const LEADING_PUNCT = new Set(['「', '『', '（', '(', '[', '{', '“', '‘', '《'])
-const TRAILING_PUNCT = new Set(['，', '。', '、', '：', '；', '？', '！', '”', '’', '』', '」', '）', ')', ']', '}', '》', '—', '…'])
+const LEADING_PUNCT = new Set(['（', '(', '[', '{', '《'])
+const TRAILING_PUNCT = new Set(['，', '。', '、', '：', '；', '？', '！', '）', ')', ']', '}', '》', '—', '…'])
 
 /**
  * 将行内字符与标点组合为不可拆分的字标物理单元 (GlyphUnit)
@@ -118,7 +121,7 @@ function getLineUnits(chars) {
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i]
     const t = c.text
-    if (!t || t === '\n' || t === '\r' || t.trim() === '') continue
+    if (!t || t === '\n' || t === '\r' || t.trim() === '' || DIALOGUE_QUOTES.has(t)) continue
 
     // 前置避尾标点：暂存并与下一个汉字绑定
     if (LEADING_PUNCT.has(t)) {
@@ -239,7 +242,7 @@ const isVerse = computed(() => {
         'line-dim':    mode === 'listening' && activeLineIndex !== li,
       }"
     >
-      <!-- 语义意群块 (Semantic Chunk)：确保经文短语同生共进，换行绝不拆词 -->
+      <!-- 语义意群块 (Semantic Chunk)：禅听与诗偈整块护持，阅读模式由单字原子自然流式折行 -->
       <span
         v-for="(chunk, ci) in getLineChunks(line.chars)"
         :key="ci"
@@ -251,10 +254,12 @@ const isVerse = computed(() => {
           class="sutra-glyph-unit"
         >
           <span v-if="unit.leading" class="sutra-punct leading">{{ unit.leading }}</span>
-          <ruby v-if="unit.char.pinyin" class="sutra-char">
-            {{ unit.char.text }}<rt>{{ unit.char.pinyin }}</rt>
-          </ruby>
-          <span v-else class="sutra-char">{{ unit.char.text }}</span>
+          <span class="sutra-char-slot">
+            <ruby v-if="unit.char.pinyin" class="sutra-char">
+              {{ unit.char.text }}<rt>{{ unit.char.pinyin }}</rt>
+            </ruby>
+            <span v-else class="sutra-char">{{ unit.char.text }}</span>
+          </span>
           <span v-if="unit.trailing" class="sutra-punct trailing">{{ unit.trailing }}</span>
         </span>
       </span>
@@ -265,6 +270,7 @@ const isVerse = computed(() => {
 <style scoped>
 /* ===== 段落容器 ===== */
 .sutra-paragraph {
+  --sutra-char-size: 26px;
   padding: 16px 8px;
   border-radius: 8px;
   transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
@@ -289,16 +295,15 @@ const isVerse = computed(() => {
   transform: scale(1);
 }
 
-/* ===== 行级呼吸高亮与对齐 ===== */
+/* ===== 行级呼吸高亮与对齐（禅听模式及诗偈默认生效） ===== */
 .sutra-line {
   display: flex;
-  justify-content: center; /* 默认中轴对称居中对齐，彻底消除大屏偏左空洞 */
+  justify-content: center;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 4px 6px; /* 紧凑自然的词组行间距，绝不产生异常大空格 */
+  gap: 4px 0;
   line-height: 2.15;
   margin-bottom: 8px;
-  /* 呼吸过渡：opacity + text-shadow 同步渐变，绝不闪烁 */
   transition: opacity 0.8s ease-in-out,
               text-shadow 0.8s ease-in-out;
 }
@@ -307,10 +312,9 @@ const isVerse = computed(() => {
   margin-bottom: 0;
 }
 
-/* ===== 阅读模式：散文自然流式段落 (Natural Flowing Prose) ===== */
+/* ===== 阅读模式：散文单字自然流式段落 (左对齐防大白洞) ===== */
 .sutra-paragraph.mode-reading:not(.is-verse) {
-  text-align: justify;
-  text-justify: inter-ideograph;
+  text-align: left;
   line-height: 2.35;
 }
 
@@ -320,8 +324,9 @@ const isVerse = computed(() => {
 }
 
 .sutra-paragraph.mode-reading:not(.is-verse) .sutra-semantic-chunk {
-  display: inline-flex;
-  margin-right: 4px;
+  display: inline;
+  white-space: normal;
+  margin-right: 0;
 }
 
 /* ===== 诗偈段落：中轴居中对仗 ===== */
@@ -343,23 +348,33 @@ const isVerse = computed(() => {
                0 0 28px rgba(212, 165, 116, 0.22);
 }
 
-/* ===== 语义意群块 (Semantic Chunk) ===== */
+/* ===== 语义意群块 (Semantic Chunk)：禅听与诗偈时保持短语同进退 ===== */
 .sutra-semantic-chunk {
   display: inline-flex;
   flex-wrap: nowrap;
-  white-space: nowrap; /* 核心铁律：短语意群（如“若卵生、”、“若化生；”）整体包裹，绝不孤字折行 */
+  white-space: nowrap;
   align-items: baseline;
-  gap: 0 4px; /* 词内汉字亲密聚拢，符合格式塔视觉亲密度原则 */
+  gap: 0;
   flex-shrink: 0;
+}
+
+/* ===== 等宽活字槽（消除长拼音撑裂相邻汉字字距） ===== */
+.sutra-char-slot {
+  display: inline-flex;
+  justify-content: center;
+  align-items: baseline;
+  min-width: 1.38em;
+  font-size: var(--sutra-char-size);
+  line-height: 1.2;
 }
 
 /* ===== 字符样式 ===== */
 .sutra-char {
   font-family: 'Noto Serif SC', 'SimSun', serif;
   font-weight: 700;
-  font-size: 26px;
+  font-size: 1em;
   color: var(--text-primary);
-  letter-spacing: 0.5px; /* 去除夸张过散的字距，回归凝练古风 */
+  letter-spacing: 0;
 }
 
 /* 禅听模式激活行：字色提亮为温暖金砂 */
@@ -377,10 +392,11 @@ const isVerse = computed(() => {
 .sutra-char rt {
   font-family: var(--font-pinyin);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-primary);
   padding-bottom: 3px;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   transition: color 0.8s ease-in-out;
 }
 
@@ -401,24 +417,26 @@ const isVerse = computed(() => {
   flex-shrink: 0;
 }
 
-/* 标点光学微排印：收紧过宽空白，避免小屏无意义断行 */
+/* 标点光学微排印：OpenType 半角挤压 + 微边距，消除全角虚白 */
 .sutra-punct {
   font-family: 'Noto Serif SC', 'SimSun', serif;
-  font-size: 22px;
+  font-size: calc(var(--sutra-char-size) * 0.88);
+  font-feature-settings: "halt" 1, "palt" 1;
   color: var(--text-muted);
-  opacity: 0.8;
+  opacity: 0.78;
   display: inline-block;
   line-height: 1;
   transition: opacity 0.8s ease-in-out, color 0.8s ease-in-out;
 }
 
 .sutra-punct.leading {
-  margin-right: 1px;
+  margin-left: 0.08em;
+  margin-right: -0.04em;
 }
 
 .sutra-punct.trailing {
-  margin-left: 0;
-  margin-right: -2px; /* 标点右侧留白光学压缩，提升每行排字密度 */
+  margin-left: -0.04em;
+  margin-right: 0.18em;
 }
 
 .sutra-line.line-active .sutra-punct {
@@ -428,31 +446,36 @@ const isVerse = computed(() => {
 
 /* ===== 移动端 ===== */
 @media (max-width: 640px) {
-  .sutra-line    { gap: 3px 4px; line-height: 2.1; }
-  .sutra-semantic-chunk { gap: 0 2px; }
-  .sutra-char    { font-size: 20px; letter-spacing: 0.2px; }
-  .sutra-char rt { font-size: 9px; padding-bottom: 2px; }
-  .sutra-punct   { font-size: 18px; }
-  .sutra-paragraph { padding: 10px 2px; }
+  .sutra-paragraph {
+    --sutra-char-size: 20px;
+    padding: 10px 4px;
+  }
+  .sutra-paragraph.mode-reading:not(.is-verse) { line-height: 2.2; }
+  .sutra-paragraph.mode-listening .sutra-line,
+  .sutra-paragraph.is-verse .sutra-line { gap: 3px 0; line-height: 2.1; }
+  .sutra-char-slot { min-width: 1.46em; }
+  .sutra-char rt { font-size: 8.5px; letter-spacing: -0.04em; padding-bottom: 2px; }
 }
 
 /* ===== 宽屏桌面端：庄严大字排版 ===== */
 @media (min-width: 1024px) {
-  .sutra-line    { gap: 6px 8px; line-height: 2.3; margin-bottom: 12px; }
-  .sutra-semantic-chunk { gap: 0 5px; }
-  .sutra-char    { font-size: 30px; letter-spacing: 0.6px; }
-  .sutra-char rt { font-size: 13.5px; padding-bottom: 4px; }
-  .sutra-punct   { font-size: 25px; }
-  .sutra-paragraph { padding: 18px 8px; }
+  .sutra-paragraph {
+    --sutra-char-size: 30px;
+    padding: 18px 8px;
+  }
+  .sutra-paragraph.mode-listening .sutra-line,
+  .sutra-paragraph.is-verse .sutra-line { gap: 6px 0; line-height: 2.3; margin-bottom: 12px; }
+  .sutra-char rt { font-size: 12px; padding-bottom: 4px; }
 }
 
 /* ===== 2K / 4K / 超大屏端 ===== */
 @media (min-width: 1440px) {
-  .sutra-line    { gap: 8px 10px; line-height: 2.35; margin-bottom: 14px; }
-  .sutra-semantic-chunk { gap: 0 6px; }
-  .sutra-char    { font-size: 33px; letter-spacing: 0.8px; }
-  .sutra-char rt { font-size: 14.5px; padding-bottom: 5px; }
-  .sutra-punct   { font-size: 27px; }
-  .sutra-paragraph { padding: 22px 12px; }
+  .sutra-paragraph {
+    --sutra-char-size: 32px;
+    padding: 22px 12px;
+  }
+  .sutra-paragraph.mode-listening .sutra-line,
+  .sutra-paragraph.is-verse .sutra-line { gap: 8px 0; line-height: 2.35; margin-bottom: 14px; }
+  .sutra-char rt { font-size: 12.5px; padding-bottom: 4px; }
 }
 </style>
