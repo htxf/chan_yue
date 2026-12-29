@@ -58,6 +58,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.402,
+      "endTime": 20.12,
       "lines": [
         {
           "lineStart": 4.402,
@@ -397,7 +400,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 20.988,
+      "endTime": 30.977,
+      "lines": [
         {
           "lineStart": 20.988,
           "lineEnd": 25.413,
@@ -632,10 +642,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.402,
-      "endTime": 30.977,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_12.mp3",

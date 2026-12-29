@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.599,
+      "endTime": 9.586,
       "lines": [
         {
           "lineStart": 4.599,
@@ -187,7 +190,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 9.98,
+      "endTime": 15.095,
+      "lines": [
         {
           "lineStart": 9.98,
           "lineEnd": 11.919,
@@ -313,7 +323,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 15.977,
+      "endTime": 23.058,
+      "lines": [
         {
           "lineStart": 15.977,
           "lineEnd": 17.916,
@@ -481,7 +498,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 23.94,
+      "endTime": 31.26,
+      "lines": [
         {
           "lineStart": 23.94,
           "lineEnd": 26.581,
@@ -662,12 +686,12 @@
             }
           ]
         }
-      ],
-      "startTime": 4.599,
-      "endTime": 31.26,
-      "id": 1
+      ]
     },
     {
+      "id": 5,
+      "startTime": 32.142,
+      "endTime": 34.643,
       "lines": [
         {
           "lineStart": 32.142,
@@ -728,7 +752,15 @@
               "text": "："
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startTime": 35.051,
+      "endTime": 41.121,
+      "type": "verse",
+      "lines": [
         {
           "lineStart": 35.051,
           "lineEnd": 36.231,
@@ -891,10 +923,7 @@
             }
           ]
         }
-      ],
-      "startTime": 32.142,
-      "endTime": 41.121,
-      "id": 2
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_26.mp3",

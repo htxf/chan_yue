@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.416,
+      "endTime": 23.225,
       "lines": [
         {
           "lineStart": 4.416,
@@ -488,12 +491,12 @@
             }
           ]
         }
-      ],
-      "startTime": 4.416,
-      "endTime": 23.225,
-      "id": 1
+      ]
     },
     {
+      "id": 2,
+      "startTime": 24.079,
+      "endTime": 29.207,
       "lines": [
         {
           "lineStart": 24.079,
@@ -616,12 +619,12 @@
             }
           ]
         }
-      ],
-      "startTime": 24.079,
-      "endTime": 29.207,
-      "id": 2
+      ]
     },
     {
+      "id": 3,
+      "startTime": 30.075,
+      "endTime": 36.51,
       "lines": [
         {
           "lineStart": 30.075,
@@ -767,10 +770,7 @@
             }
           ]
         }
-      ],
-      "startTime": 30.075,
-      "endTime": 36.51,
-      "id": 3
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_28.mp3",

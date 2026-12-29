@@ -58,6 +58,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.346,
+      "endTime": 16.718,
       "lines": [
         {
           "lineStart": 4.346,
@@ -328,7 +331,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 17.112,
+      "endTime": 50.429,
+      "lines": [
         {
           "lineStart": 17.112,
           "lineEnd": 20.814,
@@ -1033,7 +1043,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 51.297,
+      "endTime": 59.431,
+      "lines": [
         {
           "lineStart": 51.297,
           "lineEnd": 53.671,
@@ -1222,7 +1239,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 59.825,
+      "endTime": 68.929,
+      "lines": [
         {
           "lineStart": 59.825,
           "lineEnd": 63.45,
@@ -1435,7 +1459,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startTime": 69.825,
+      "endTime": 108.337,
+      "lines": [
         {
           "lineStart": 69.825,
           "lineEnd": 72.355,
@@ -2266,7 +2297,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startTime": 109.205,
+      "endTime": 139.173,
+      "lines": [
         {
           "lineStart": 109.205,
           "lineEnd": 113.63,
@@ -2872,7 +2910,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startTime": 140.041,
+      "endTime": 142.851,
+      "lines": [
         {
           "lineStart": 140.041,
           "lineEnd": 142.851,
@@ -2941,7 +2986,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "startTime": 143.719,
+      "endTime": 150.997,
+      "lines": [
         {
           "lineStart": 143.719,
           "lineEnd": 145.798,
@@ -3106,7 +3158,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "startTime": 151.907,
+      "endTime": 171.631,
+      "lines": [
         {
           "lineStart": 151.907,
           "lineEnd": 154.352,
@@ -3520,7 +3579,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "startTime": 172.499,
+      "endTime": 193.161,
+      "lines": [
         {
           "lineStart": 172.499,
           "lineEnd": 178.724,
@@ -3944,10 +4010,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.346,
-      "endTime": 193.161,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_17.mp3",

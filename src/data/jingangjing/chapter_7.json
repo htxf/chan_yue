@@ -52,6 +52,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.163,
+      "endTime": 12.27,
       "lines": [
         {
           "lineStart": 4.163,
@@ -238,7 +241,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 12.664,
+      "endTime": 36.058,
+      "lines": [
         {
           "lineStart": 12.664,
           "lineEnd": 15.656,
@@ -749,10 +759,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.163,
-      "endTime": 36.058,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_7.mp3",

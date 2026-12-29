@@ -52,6 +52,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.29,
+      "endTime": 26.048,
       "lines": [
         {
           "lineStart": 4.29,
@@ -511,7 +514,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 26.93,
+      "endTime": 33.731,
+      "lines": [
         {
           "lineStart": 26.93,
           "lineEnd": 31.679,
@@ -652,7 +662,14 @@
               "text": "！"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 34.139,
+      "endTime": 40.925,
+      "lines": [
         {
           "lineStart": 34.139,
           "lineEnd": 38.887,
@@ -802,7 +819,14 @@
               "text": "！"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 41.333,
+      "endTime": 51.234,
+      "lines": [
         {
           "lineStart": 41.333,
           "lineEnd": 47.093,
@@ -1016,10 +1040,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.29,
-      "endTime": 51.234,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_4.mp3",

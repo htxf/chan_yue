@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.641,
+      "endTime": 20.289,
       "lines": [
         {
           "lineStart": 4.641,
@@ -427,7 +430,14 @@
               "text": "’"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 21.185,
+      "endTime": 36.917,
+      "lines": [
         {
           "lineStart": 21.185,
           "lineEnd": 23.616,
@@ -785,10 +795,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.641,
-      "endTime": 36.917,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_27.mp3",

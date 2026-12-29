@@ -58,6 +58,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.416,
+      "endTime": 37.907,
       "lines": [
         {
           "lineStart": 4.416,
@@ -739,7 +742,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 38.775,
+      "endTime": 73.029,
+      "lines": [
         {
           "lineStart": 38.775,
           "lineEnd": 41.669,
@@ -1463,12 +1473,12 @@
             }
           ]
         }
-      ],
-      "startTime": 4.416,
-      "endTime": 73.029,
-      "id": 1
+      ]
     },
     {
+      "id": 3,
+      "startTime": 73.939,
+      "endTime": 93.284,
       "lines": [
         {
           "lineStart": 73.939,
@@ -1895,7 +1905,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 94.138,
+      "endTime": 134.054,
+      "lines": [
         {
           "lineStart": 94.138,
           "lineEnd": 101.331,
@@ -2747,7 +2764,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startTime": 134.922,
+      "endTime": 171.098,
+      "lines": [
         {
           "lineStart": 134.922,
           "lineEnd": 136.313,
@@ -3482,7 +3506,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startTime": 171.994,
+      "endTime": 199.639,
+      "lines": [
         {
           "lineStart": 171.994,
           "lineEnd": 179.231,
@@ -4055,7 +4086,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startTime": 200.521,
+      "endTime": 215.858,
+      "lines": [
         {
           "lineStart": 200.521,
           "lineEnd": 205.502,
@@ -4398,10 +4436,7 @@
             }
           ]
         }
-      ],
-      "startTime": 73.939,
-      "endTime": 215.858,
-      "id": 2
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_14.mp3",

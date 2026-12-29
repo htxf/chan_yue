@@ -195,15 +195,22 @@ function getLineChunks(chars) {
   return chunks
 }
 
+function isHanChar(ch) {
+  if (!ch) return false
+  const cp = ch.codePointAt(0)
+  return (cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0x3400 && cp <= 0x4dbf) || (cp >= 0x20000 && cp <= 0x2ebef)
+}
+
 /**
  * 智能判定段落是否为古典诗偈（如四言、五言、七言偈颂）
  */
 const isVerse = computed(() => {
+  if (props.paragraph?.type === 'verse') return true
   const lines = props.paragraph?.lines
   if (!lines || lines.length < 2) return false
 
   const hanLengths = lines.map(l => {
-    return (l.chars || []).filter(c => c.text && c.text >= '\u4e00' && c.text <= '\u9fff').length
+    return (l.chars || []).filter(c => isHanChar(c.text)).length
   })
 
   // 1. 标准四句/多句偈颂：4/5/7 言全部等长，行数 >= 4
@@ -312,14 +319,25 @@ const isVerse = computed(() => {
   margin-bottom: 0;
 }
 
-/* ===== 阅读模式：散文单字自然流式段落 (左对齐防大白洞) ===== */
+/* ===== 阅读模式：散文按句读分行 + 自然分段 (左对齐防大白洞) ===== */
 .sutra-paragraph.mode-reading:not(.is-verse) {
   text-align: left;
-  line-height: 2.35;
+  padding: 4px 4px;
+  margin-bottom: 24px;
+}
+
+.sutra-paragraph.mode-reading:not(.is-verse):last-of-type {
+  margin-bottom: 0;
 }
 
 .sutra-paragraph.mode-reading:not(.is-verse) .sutra-line {
-  display: inline;
+  display: block;
+  text-align: left;
+  line-height: 2.2;
+  margin-bottom: 9px;
+}
+
+.sutra-paragraph.mode-reading:not(.is-verse) .sutra-line:last-child {
   margin-bottom: 0;
 }
 
@@ -330,10 +348,23 @@ const isVerse = computed(() => {
 }
 
 /* ===== 诗偈段落：中轴居中对仗 ===== */
+.sutra-paragraph.mode-reading.is-verse {
+  padding: 10px 8px;
+  margin-bottom: 26px;
+}
+
+.sutra-paragraph.mode-reading.is-verse:last-of-type {
+  margin-bottom: 0;
+}
+
 .sutra-paragraph.is-verse .sutra-line {
   display: flex;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+}
+
+.sutra-paragraph.is-verse .sutra-line:last-child {
+  margin-bottom: 0;
 }
 
 /* 未激活行：半透明沉睡 */
@@ -450,7 +481,17 @@ const isVerse = computed(() => {
     --sutra-char-size: 20px;
     padding: 10px 4px;
   }
-  .sutra-paragraph.mode-reading:not(.is-verse) { line-height: 2.2; }
+  .sutra-paragraph.mode-reading:not(.is-verse) {
+    padding: 4px 4px;
+    margin-bottom: 24px;
+  }
+  .sutra-paragraph.mode-reading:not(.is-verse) .sutra-line {
+    line-height: 2.08;
+    margin-bottom: 7px;
+  }
+  .sutra-paragraph.mode-reading:not(.is-verse) .sutra-line:last-child {
+    margin-bottom: 0;
+  }
   .sutra-paragraph.mode-listening .sutra-line,
   .sutra-paragraph.is-verse .sutra-line { gap: 3px 0; line-height: 2.1; }
   .sutra-char-slot { min-width: 1.46em; }
@@ -463,8 +504,23 @@ const isVerse = computed(() => {
     --sutra-char-size: 30px;
     padding: 18px 8px;
   }
+  .sutra-paragraph.mode-reading:not(.is-verse) {
+    padding: 6px 8px;
+    margin-bottom: 28px;
+  }
+  .sutra-paragraph.mode-reading:not(.is-verse) .sutra-line {
+    line-height: 2.25;
+    margin-bottom: 10px;
+  }
+  .sutra-paragraph.mode-reading:not(.is-verse) .sutra-line:last-child {
+    margin-bottom: 0;
+  }
+  .sutra-paragraph.mode-reading.is-verse {
+    margin-bottom: 32px;
+  }
   .sutra-paragraph.mode-listening .sutra-line,
   .sutra-paragraph.is-verse .sutra-line { gap: 6px 0; line-height: 2.3; margin-bottom: 12px; }
+  .sutra-paragraph.is-verse .sutra-line:last-child { margin-bottom: 0; }
   .sutra-char rt { font-size: 12px; padding-bottom: 4px; }
 }
 
@@ -474,8 +530,23 @@ const isVerse = computed(() => {
     --sutra-char-size: 32px;
     padding: 22px 12px;
   }
+  .sutra-paragraph.mode-reading:not(.is-verse) {
+    padding: 8px 12px;
+    margin-bottom: 32px;
+  }
+  .sutra-paragraph.mode-reading:not(.is-verse) .sutra-line {
+    line-height: 2.3;
+    margin-bottom: 12px;
+  }
+  .sutra-paragraph.mode-reading:not(.is-verse) .sutra-line:last-child {
+    margin-bottom: 0;
+  }
+  .sutra-paragraph.mode-reading.is-verse {
+    margin-bottom: 32px;
+  }
   .sutra-paragraph.mode-listening .sutra-line,
   .sutra-paragraph.is-verse .sutra-line { gap: 8px 0; line-height: 2.35; margin-bottom: 14px; }
+  .sutra-paragraph.is-verse .sutra-line:last-child { margin-bottom: 0; }
   .sutra-char rt { font-size: 12.5px; padding-bottom: 4px; }
 }
 </style>

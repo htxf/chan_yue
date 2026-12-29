@@ -58,6 +58,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.374,
+      "endTime": 13.647,
       "lines": [
         {
           "lineStart": 4.374,
@@ -272,12 +275,12 @@
             }
           ]
         }
-      ],
-      "startTime": 4.374,
-      "endTime": 13.647,
-      "id": 1
+      ]
     },
     {
+      "id": 2,
+      "startTime": 14.529,
+      "endTime": 21.583,
       "lines": [
         {
           "lineStart": 14.529,
@@ -432,12 +435,12 @@
             }
           ]
         }
-      ],
-      "startTime": 14.529,
-      "endTime": 21.583,
-      "id": 2
+      ]
     },
     {
+      "id": 3,
+      "startTime": 22.465,
+      "endTime": 35.032,
       "lines": [
         {
           "lineStart": 22.465,
@@ -724,12 +727,12 @@
             }
           ]
         }
-      ],
-      "startTime": 22.465,
-      "endTime": 35.032,
-      "id": 3
+      ]
     },
     {
+      "id": 4,
+      "startTime": 35.9,
+      "endTime": 39.09,
       "lines": [
         {
           "lineStart": 35.9,
@@ -800,12 +803,12 @@
             }
           ]
         }
-      ],
-      "startTime": 35.9,
-      "endTime": 39.09,
-      "id": 4
+      ]
     },
     {
+      "id": 5,
+      "startTime": 40.0,
+      "endTime": 51.641,
       "lines": [
         {
           "lineStart": 40.0,
@@ -1068,10 +1071,7 @@
             }
           ]
         }
-      ],
-      "startTime": 40.0,
-      "endTime": 51.641,
-      "id": 5
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_11.mp3",

@@ -58,6 +58,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.304,
+      "endTime": 9.165,
       "lines": [
         {
           "lineStart": 4.304,
@@ -175,7 +178,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 9.559,
+      "endTime": 22.047,
+      "lines": [
         {
           "lineStart": 9.559,
           "lineEnd": 13.971,
@@ -439,7 +449,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 22.957,
+      "endTime": 28.057,
+      "lines": [
         {
           "lineStart": 22.957,
           "lineEnd": 28.057,
@@ -562,7 +579,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 28.451,
+      "endTime": 40.714,
+      "lines": [
         {
           "lineStart": 28.451,
           "lineEnd": 32.863,
@@ -815,10 +839,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.304,
-      "endTime": 40.714,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_20.mp3",

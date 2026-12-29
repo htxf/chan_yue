@@ -108,13 +108,13 @@ const rawTitleText = computed(() => {
 
 <style scoped>
 .sutra-header {
-  padding: 56px 20px 24px;
+  padding: 28px 20px 22px;
   text-align: center;
   animation: headerFadeIn 1.2s ease both;
 }
 
 .sutra-header.is-subsequent {
-  padding: 48px 20px 20px;
+  padding: 24px 20px 20px;
 }
 
 /* 卷首全经总题 */
@@ -143,21 +143,20 @@ const rawTitleText = computed(() => {
   letter-spacing: 0;
 }
 
-/* 经名上方微缩胶囊徽章（第二品及以后） */
+/* 经名眉题（第二品及以后，纯文字克制呈现） */
 .book-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 12px;
-  padding: 3px 12px;
-  border-radius: 9999px;
-  background: rgba(212, 165, 116, 0.06);
-  border: 1px solid rgba(212, 165, 116, 0.16);
-  color: var(--gold);
-  font-family: 'Noto Serif SC', serif;
+  margin-bottom: 10px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--gold-muted);
+  font-family: var(--font-serif);
   font-size: 12px;
-  letter-spacing: 1.5px;
-  opacity: 0.85;
+  letter-spacing: 3px;
+  opacity: 0.88;
 }
 
 /* 本品品题 / 核心主标题 */
@@ -256,16 +255,16 @@ const rawTitleText = computed(() => {
 }
 
 @media (max-width: 640px) {
-  .sutra-header { padding: 48px 16px 20px; }
-  .sutra-header.is-subsequent { padding: 40px 16px 18px; }
+  .sutra-header { padding: 24px 16px 18px; }
+  .sutra-header.is-subsequent { padding: 20px 16px 16px; }
   .book-grand-title { font-size: 20px; letter-spacing: 2px; }
   .chapter-hero-title { font-size: 22px; letter-spacing: 2px; }
   .first-chapter-hero { margin-top: 14px; }
 }
 
 @media (min-width: 1024px) {
-  .sutra-header { padding: 44px 24px 20px; }
-  .sutra-header.is-subsequent { padding: 36px 24px 18px; }
+  .sutra-header { padding: 32px 24px 22px; }
+  .sutra-header.is-subsequent { padding: 26px 24px 18px; }
   .chapter-hero-title { font-size: 32px; letter-spacing: 3.5px; }
   .chapter-hero-title rt { font-size: 13.5px; }
   .book-grand-title { font-size: 26px; letter-spacing: 3.5px; }
@@ -273,8 +272,8 @@ const rawTitleText = computed(() => {
 }
 
 @media (min-width: 1440px) {
-  .sutra-header { padding: 52px 28px 24px; }
-  .sutra-header.is-subsequent { padding: 44px 28px 20px; }
+  .sutra-header { padding: 36px 28px 24px; }
+  .sutra-header.is-subsequent { padding: 30px 28px 20px; }
   .chapter-hero-title { font-size: 36px; letter-spacing: 4px; }
   .chapter-hero-title rt { font-size: 15px; }
   .book-grand-title { font-size: 29px; letter-spacing: 4px; }

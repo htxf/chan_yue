@@ -58,6 +58,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.416,
+      "endTime": 14.391,
       "lines": [
         {
           "lineStart": 4.416,
@@ -295,7 +298,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 14.799,
+      "endTime": 19.661,
+      "lines": [
         {
           "lineStart": 14.799,
           "lineEnd": 19.661,
@@ -403,7 +413,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 20.529,
+      "endTime": 29.184,
+      "lines": [
         {
           "lineStart": 20.529,
           "lineEnd": 25.376,
@@ -605,10 +622,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.416,
-      "endTime": 29.184,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_19.mp3",

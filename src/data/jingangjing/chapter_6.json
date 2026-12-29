@@ -52,6 +52,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.304,
+      "endTime": 12.088,
       "lines": [
         {
           "lineStart": 4.304,
@@ -223,7 +226,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 12.482,
+      "endTime": 42.446,
+      "lines": [
         {
           "lineStart": 12.482,
           "lineEnd": 15.151,
@@ -889,7 +899,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 43.329,
+      "endTime": 72.578,
+      "lines": [
         {
           "lineStart": 43.329,
           "lineEnd": 44.087,
@@ -1504,7 +1521,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 73.432,
+      "endTime": 83.184,
+      "lines": [
         {
           "lineStart": 73.432,
           "lineEnd": 80.205,
@@ -1706,10 +1730,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.304,
-      "endTime": 83.184,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_6.mp3",

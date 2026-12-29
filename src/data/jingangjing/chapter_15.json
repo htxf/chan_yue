@@ -58,6 +58,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.374,
+      "endTime": 31.267,
       "lines": [
         {
           "lineStart": 4.374,
@@ -670,7 +673,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 32.177,
+      "endTime": 75.433,
+      "lines": [
         {
           "lineStart": 32.177,
           "lineEnd": 38.879,
@@ -1603,7 +1613,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 76.343,
+      "endTime": 92.13,
+      "lines": [
         {
           "lineStart": 76.343,
           "lineEnd": 79.996,
@@ -1955,10 +1972,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.374,
-      "endTime": 92.13,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_15.mp3",

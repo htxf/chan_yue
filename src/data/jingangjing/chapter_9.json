@@ -52,6 +52,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.149,
+      "endTime": 10.528,
       "lines": [
         {
           "lineStart": 4.149,
@@ -196,7 +199,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 10.922,
+      "endTime": 22.894,
+      "lines": [
         {
           "lineStart": 10.922,
           "lineEnd": 13.986,
@@ -454,7 +464,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 23.804,
+      "endTime": 30.169,
+      "lines": [
         {
           "lineStart": 23.804,
           "lineEnd": 30.169,
@@ -598,7 +615,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 30.563,
+      "endTime": 40.329,
+      "lines": [
         {
           "lineStart": 30.563,
           "lineEnd": 33.626,
@@ -805,7 +829,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startTime": 41.239,
+      "endTime": 47.351,
+      "lines": [
         {
           "lineStart": 41.239,
           "lineEnd": 47.351,
@@ -949,7 +980,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startTime": 47.745,
+      "endTime": 57.328,
+      "lines": [
         {
           "lineStart": 47.745,
           "lineEnd": 50.808,
@@ -1162,7 +1200,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startTime": 58.238,
+      "endTime": 64.435,
+      "lines": [
         {
           "lineStart": 58.238,
           "lineEnd": 64.435,
@@ -1306,7 +1351,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "startTime": 64.829,
+      "endTime": 79.213,
+      "lines": [
         {
           "lineStart": 64.829,
           "lineEnd": 67.892,
@@ -1621,7 +1673,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "startTime": 80.095,
+      "endTime": 106.165,
+      "lines": [
         {
           "lineStart": 80.095,
           "lineEnd": 83.06,
@@ -2207,10 +2266,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.149,
-      "endTime": 106.165,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_9.mp3",

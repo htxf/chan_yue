@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.641,
+      "endTime": 13.844,
       "lines": [
         {
           "lineStart": 4.641,
@@ -271,7 +274,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 14.74,
+      "endTime": 29.837,
+      "lines": [
         {
           "lineStart": 14.74,
           "lineEnd": 20.83,
@@ -605,10 +615,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.641,
-      "endTime": 29.837,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_24.mp3",

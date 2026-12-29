@@ -52,6 +52,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.248,
+      "endTime": 24.818,
       "lines": [
         {
           "lineStart": 4.248,
@@ -532,7 +535,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 25.7,
+      "endTime": 40.176,
+      "lines": [
         {
           "lineStart": 25.7,
           "lineEnd": 31.108,
@@ -845,10 +855,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.248,
-      "endTime": 40.176,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_3.mp3",

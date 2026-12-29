@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.501,
+      "endTime": 26.012,
       "lines": [
         {
           "lineStart": 4.501,
@@ -142,14 +145,7 @@
               "text": "："
             }
           ]
-        }
-      ],
-      "startTime": 4.501,
-      "endTime": 7.591,
-      "id": 1
-    },
-    {
-      "lines": [
+        },
         {
           "lineStart": 8.459,
           "lineEnd": 9.906,
@@ -281,14 +277,7 @@
               "text": "："
             }
           ]
-        }
-      ],
-      "startTime": 8.459,
-      "endTime": 14.174,
-      "id": 2
-    },
-    {
-      "lines": [
+        },
         {
           "lineStart": 15.084,
           "lineEnd": 20.1,
@@ -507,7 +496,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 26.88,
+      "endTime": 37.205,
+      "lines": [
         {
           "lineStart": 26.88,
           "lineEnd": 29.985,
@@ -579,14 +575,7 @@
               "text": "："
             }
           ]
-        }
-      ],
-      "startTime": 15.084,
-      "endTime": 29.985,
-      "id": 3
-    },
-    {
-      "lines": [
+        },
         {
           "lineStart": 30.895,
           "lineEnd": 37.205,
@@ -721,7 +710,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 37.627,
+      "endTime": 50.954,
+      "lines": [
         {
           "lineStart": 37.627,
           "lineEnd": 38.287,
@@ -742,14 +738,7 @@
               "text": "："
             }
           ]
-        }
-      ],
-      "startTime": 30.895,
-      "endTime": 38.287,
-      "id": 4
-    },
-    {
-      "lines": [
+        },
         {
           "lineStart": 39.197,
           "lineEnd": 42.878,
@@ -990,10 +979,7 @@
             }
           ]
         }
-      ],
-      "startTime": 39.197,
-      "endTime": 50.954,
-      "id": 5
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_21.mp3",

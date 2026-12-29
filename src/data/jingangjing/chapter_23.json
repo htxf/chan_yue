@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.627,
+      "endTime": 21.773,
       "lines": [
         {
           "lineStart": 4.627,
@@ -427,7 +430,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 22.669,
+      "endTime": 28.977,
+      "lines": [
         {
           "lineStart": 22.669,
           "lineEnd": 28.977,
@@ -560,10 +570,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.627,
-      "endTime": 28.977,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_23.mp3",

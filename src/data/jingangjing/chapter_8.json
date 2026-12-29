@@ -52,6 +52,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.051,
+      "endTime": 13.816,
       "lines": [
         {
           "lineStart": 4.051,
@@ -277,7 +280,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 14.21,
+      "endTime": 23.174,
+      "lines": [
         {
           "lineStart": 14.21,
           "lineEnd": 17.371,
@@ -475,7 +485,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 24.042,
+      "endTime": 46.629,
+      "lines": [
         {
           "lineStart": 24.042,
           "lineEnd": 31.868,
@@ -923,10 +940,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.051,
-      "endTime": 46.629,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_8.mp3",

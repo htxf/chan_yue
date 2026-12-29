@@ -74,14 +74,16 @@ const {
   onPrev: () => goToPrevChapter()
 })
 
+const isScrolled = ref(false)
 const isTopbarHidden = ref(false)
 let lastScrollY = 0
 
 function handleWindowScroll() {
   const currentY = window.scrollY
-  if (currentY > 120 && currentY > lastScrollY + 15) {
+  isScrolled.value = currentY > 12
+  if (currentY > 120 && currentY > lastScrollY + 12) {
     isTopbarHidden.value = true
-  } else if (currentY < lastScrollY - 15 || currentY < 80) {
+  } else if (currentY < lastScrollY - 12 || currentY < 60) {
     isTopbarHidden.value = false
   }
   lastScrollY = currentY
@@ -106,7 +108,6 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  if (autoPlayTimer) clearTimeout(autoPlayTimer)
   window.removeEventListener('scroll', handleWindowScroll)
   window.removeEventListener('keydown', handleShortcut)
   window.removeEventListener('resize', checkNavOverflow)
@@ -118,6 +119,9 @@ onUnmounted(() => {
 
 // --- Scroll to Top Helper ---
 function scrollToTop() {
+  isScrolled.value = false
+  isTopbarHidden.value = false
+  lastScrollY = 0
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   if (document.documentElement) document.documentElement.scrollTop = 0
   if (document.body) document.body.scrollTop = 0
@@ -341,7 +345,6 @@ onMounted(async () => {
   await loadBookData()
   await loadChapterData()
   checkNavOverflow()
-  window.addEventListener('resize', checkNavOverflow)
 })
 
 // 平滑滚动定位至索经命中语句并微光呼吸闪烁（最多重试3次应对移动端DOM挂载延迟）
@@ -459,40 +462,41 @@ function handleToggle() {
 <template>
   <div class="reader-wrapper min-h-screen w-full bg-[var(--bg-primary)] pb-6 md:pb-8">
     
-    <!-- Top Controls (自适应智能微缩浮动顶栏) -->
-    <div 
-      class="fixed top-3.5 left-4 right-4 md:top-5 md:left-6 md:right-6 z-[100] flex justify-between pointer-events-none transition-all duration-500 ease-out"
-      :class="[
-        isLoading ? 'opacity-0' : '',
-        isTopbarHidden ? 'opacity-20 hover:opacity-100 -translate-y-2' : 'opacity-100 translate-y-0'
-      ]"
+    <!-- Top Controls (独立不透明顶栏，杜绝与标题/正文穿帮重叠) -->
+    <header
+      class="reader-topbar"
+      :class="{
+        'is-loading': isLoading,
+        'is-scrolled': isScrolled,
+        'is-hidden': isTopbarHidden
+      }"
     >
-      <button class="nav-top-btn" @click.stop="goBack">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="12" height="12" class="nav-btn-icon">
-          <path d="M15 18l-6-6 6-6"/>
-        </svg>
-        <span class="nav-btn-text">返回书阁</span>
-      </button>
-
-      <div class="flex items-center gap-2 pointer-events-auto">
-        <!-- 索经 -->
-        <button class="nav-top-btn" @click.stop="isSearchOpen = true" title="跨经全文检索 (Cmd/Ctrl+K)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" class="nav-btn-icon">
-            <circle cx="11" cy="11" r="7"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <span class="nav-btn-text">索经</span>
-        </button>
-
-        <!-- 经卷目录 (仅多章节经典显示，单卷经如心经直接沉浸阅读) -->
-        <button v-if="bookMeta && bookMeta.chapters && bookMeta.chapters.length > 1" class="nav-top-btn" @click.stop="toggleDrawer">
-          <span class="nav-btn-text">经卷目录</span>
+      <div class="reader-topbar-inner">
+        <button class="nav-top-btn" @click.stop="goBack">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="12" height="12" class="nav-btn-icon">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
+          <span class="nav-btn-text">返回书阁</span>
         </button>
+
+        <div class="reader-topbar-actions">
+          <button class="nav-top-btn" @click.stop="isSearchOpen = true" title="跨经全文检索 (Cmd/Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" class="nav-btn-icon">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span class="nav-btn-text">索经</span>
+          </button>
+
+          <button v-if="bookMeta && bookMeta.chapters && bookMeta.chapters.length > 1" class="nav-top-btn" @click.stop="toggleDrawer">
+            <span class="nav-btn-text">经卷目录</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="12" height="12" class="nav-btn-icon">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
+    </header>
 
     <!-- Chapter Drawer (器物级经卷目录抽屉) -->
     <transition name="slide-right">
@@ -658,16 +662,23 @@ function handleToggle() {
 
 <style scoped>
 .reader-wrapper {
+  --reader-topbar-h: 52px;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  .reader-wrapper {
+    --reader-topbar-h: 58px;
+  }
 }
 
 /* ===== 宽屏极简纯粹经卷流 (Borderless Zen Typography Stream) ===== */
 .sutra-view-container {
   width: 100%;
   min-height: 100vh;
-  padding: 0 0 40px;
+  padding: calc(var(--reader-topbar-h) + env(safe-area-inset-top, 0px)) 0 40px;
   position: relative;
   z-index: 10;
 }
@@ -701,37 +712,95 @@ function handleToggle() {
   }
 }
 
-/* Top Navigation Buttons */
+/* Top Navigation Bar & Buttons */
+.reader-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bg-primary);
+  border-bottom: 1px solid transparent;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease,
+              background-color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.reader-topbar.is-scrolled {
+  background: rgba(10, 10, 15, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(212, 165, 116, 0.12);
+}
+
+.reader-topbar.is-loading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reader-topbar.is-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reader-topbar-inner {
+  height: var(--reader-topbar-h);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .reader-topbar-inner {
+    padding: 0 24px;
+  }
+}
+
+.reader-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .nav-top-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 18px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 14px;
   border-radius: 9999px;
-  background: rgba(18, 18, 24, 0.78);
-  border: 1px solid rgba(212, 165, 116, 0.28);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  color: #ebdcc8;
-  font-family: 'Noto Serif SC', serif;
+  background: rgba(212, 165, 116, 0.06);
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
   font-size: 13px;
   line-height: 1;
-  letter-spacing: 1px;
-  pointer-events: auto;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .nav-top-btn:hover {
-  background: rgba(28, 28, 38, 0.9);
-  border-color: rgba(212, 165, 116, 0.55);
+  background: rgba(212, 165, 116, 0.12);
+  border-color: rgba(212, 165, 116, 0.45);
   color: var(--gold);
-  transform: translateY(-1px);
 }
 
 .nav-top-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .nav-btn-icon {
@@ -747,7 +816,8 @@ function handleToggle() {
 
 @media (max-width: 640px) {
   .nav-top-btn {
-    padding: 7px 15px;
+    min-height: 34px;
+    padding: 7px 12px;
     font-size: 12px;
     gap: 5px;
   }

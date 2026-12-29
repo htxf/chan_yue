@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.472,
+      "endTime": 16.209,
       "lines": [
         {
           "lineStart": 4.472,
@@ -306,12 +309,12 @@
             }
           ]
         }
-      ],
-      "startTime": 4.472,
-      "endTime": 16.209,
-      "id": 1
+      ]
     },
     {
+      "id": 2,
+      "startTime": 17.077,
+      "endTime": 36.123,
       "lines": [
         {
           "lineStart": 17.077,
@@ -718,12 +721,12 @@
             }
           ]
         }
-      ],
-      "startTime": 17.077,
-      "endTime": 36.123,
-      "id": 2
+      ]
     },
     {
+      "id": 3,
+      "startTime": 37.005,
+      "endTime": 55.225,
       "lines": [
         {
           "lineStart": 37.005,
@@ -1100,10 +1103,7 @@
             }
           ]
         }
-      ],
-      "startTime": 37.005,
-      "endTime": 55.225,
-      "id": 3
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_31.mp3",

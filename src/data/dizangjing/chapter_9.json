@@ -47,6 +47,8 @@
   "paragraphs": [
     {
       "id": 1,
+      "startTime": 9.32,
+      "endTime": 23.14,
       "lines": [
         {
           "lineStart": 9.32,
@@ -344,7 +346,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 24.0,
+      "endTime": 45.66,
+      "lines": [
         {
           "lineStart": 24.0,
           "lineEnd": 31.68,
@@ -737,7 +746,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 47.2,
+      "endTime": 72.18,
+      "lines": [
         {
           "lineStart": 47.2,
           "lineEnd": 50.38,
@@ -1103,14 +1119,7 @@
               "text": "。"
             }
           ]
-        }
-      ],
-      "startTime": 9.32,
-      "endTime": 64.78
-    },
-    {
-      "id": 2,
-      "lines": [
+        },
         {
           "lineStart": 64.78,
           "lineEnd": 68.88,
@@ -1242,7 +1251,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 73.1,
+      "endTime": 105.92,
+      "lines": [
         {
           "lineStart": 73.1,
           "lineEnd": 78.88,
@@ -1884,7 +1900,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startTime": 106.84,
+      "endTime": 141.187,
+      "lines": [
         {
           "lineStart": 106.84,
           "lineEnd": 110.767,
@@ -2052,14 +2075,7 @@
               "text": "。"
             }
           ]
-        }
-      ],
-      "startTime": 64.78,
-      "endTime": 114.182
-    },
-    {
-      "id": 3,
-      "lines": [
+        },
         {
           "lineStart": 114.182,
           "lineEnd": 123.117,
@@ -2578,7 +2594,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startTime": 141.187,
+      "endTime": 154.532,
+      "lines": [
         {
           "lineStart": 141.187,
           "lineEnd": 146.144,
@@ -2833,7 +2856,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startTime": 154.532,
+      "endTime": 170.189,
+      "lines": [
         {
           "lineStart": 154.532,
           "lineEnd": 161.88,
@@ -3143,12 +3173,12 @@
             }
           ]
         }
-      ],
-      "startTime": 114.182,
-      "endTime": 170.189
+      ]
     },
     {
-      "id": 4,
+      "id": 8,
+      "startTime": 170.189,
+      "endTime": 182.685,
       "lines": [
         {
           "lineStart": 170.189,
@@ -3410,7 +3440,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "startTime": 182.685,
+      "endTime": 196.56,
+      "lines": [
         {
           "lineStart": 182.685,
           "lineEnd": 189.555,
@@ -3686,7 +3723,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "startTime": 197.68,
+      "endTime": 228.68,
+      "lines": [
         {
           "lineStart": 197.68,
           "lineEnd": 202.28,
@@ -4281,12 +4325,12 @@
             }
           ]
         }
-      ],
-      "startTime": 170.189,
-      "endTime": 228.68
+      ]
     },
     {
-      "id": 5,
+      "id": 11,
+      "startTime": 229.56,
+      "endTime": 282.98,
       "lines": [
         {
           "lineStart": 229.56,
@@ -5329,9 +5373,7 @@
             }
           ]
         }
-      ],
-      "startTime": 229.56,
-      "endTime": 282.98
+      ]
     }
   ],
   "titleStart": 0.056,

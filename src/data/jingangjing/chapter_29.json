@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.543,
+      "endTime": 18.865,
       "lines": [
         {
           "lineStart": 4.543,
@@ -383,10 +386,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.543,
-      "endTime": 18.865,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_29.mp3",

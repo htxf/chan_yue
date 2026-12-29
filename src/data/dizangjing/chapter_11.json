@@ -53,6 +53,8 @@
   "paragraphs": [
     {
       "id": 1,
+      "startTime": 2.665,
+      "endTime": 52.48,
       "lines": [
         {
           "lineStart": 2.665,
@@ -923,7 +925,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 53.06,
+      "endTime": 112.07,
+      "lines": [
         {
           "lineStart": 53.06,
           "lineEnd": 60.58,
@@ -1142,14 +1151,7 @@
               "text": "。"
             }
           ]
-        }
-      ],
-      "startTime": 2.665,
-      "endTime": 64.14
-    },
-    {
-      "id": 2,
-      "lines": [
+        },
         {
           "lineStart": 64.14,
           "lineEnd": 68.86,
@@ -1851,7 +1853,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 112.94,
+      "endTime": 122.96,
+      "lines": [
         {
           "lineStart": 112.94,
           "lineEnd": 116.98,
@@ -2062,12 +2071,12 @@
             }
           ]
         }
-      ],
-      "startTime": 64.14,
-      "endTime": 122.96
+      ]
     },
     {
-      "id": 3,
+      "id": 4,
+      "startTime": 122.96,
+      "endTime": 149.46,
       "lines": [
         {
           "lineStart": 122.96,
@@ -2590,7 +2599,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startTime": 150.42,
+      "endTime": 226.96,
+      "lines": [
         {
           "lineStart": 150.42,
           "lineEnd": 157.1,
@@ -3106,14 +3122,7 @@
               "text": "。"
             }
           ]
-        }
-      ],
-      "startTime": 122.96,
-      "endTime": 178.52
-    },
-    {
-      "id": 4,
-      "lines": [
+        },
         {
           "lineStart": 178.52,
           "lineEnd": 183.7,
@@ -4023,9 +4032,7 @@
             }
           ]
         }
-      ],
-      "startTime": 178.52,
-      "endTime": 226.96
+      ]
     }
   ],
   "titleStart": 0.056,

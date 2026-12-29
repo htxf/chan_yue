@@ -52,6 +52,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.304,
+      "endTime": 11.371,
       "lines": [
         {
           "lineStart": 4.304,
@@ -214,7 +217,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 11.765,
+      "endTime": 17.413,
+      "lines": [
         {
           "lineStart": 11.765,
           "lineEnd": 17.413,
@@ -334,7 +344,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startTime": 18.295,
+      "endTime": 22.876,
+      "lines": [
         {
           "lineStart": 18.295,
           "lineEnd": 22.876,
@@ -433,7 +450,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startTime": 23.27,
+      "endTime": 31.012,
+      "lines": [
         {
           "lineStart": 23.27,
           "lineEnd": 26.024,
@@ -583,7 +607,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startTime": 31.936,
+      "endTime": 44.187,
+      "lines": [
         {
           "lineStart": 31.936,
           "lineEnd": 33.327,
@@ -868,7 +899,14 @@
               "text": "。"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startTime": 45.097,
+      "endTime": 52.67,
+      "lines": [
         {
           "lineStart": 45.097,
           "lineEnd": 52.67,
@@ -1021,7 +1059,14 @@
               "text": "？"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startTime": 53.064,
+      "endTime": 60.063,
+      "lines": [
         {
           "lineStart": 53.064,
           "lineEnd": 56.072,
@@ -1172,10 +1217,7 @@
             }
           ]
         }
-      ],
-      "startTime": 4.304,
-      "endTime": 60.063,
-      "id": 1
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_10.mp3",

@@ -64,6 +64,9 @@
   ],
   "paragraphs": [
     {
+      "id": 1,
+      "startTime": 4.472,
+      "endTime": 12.435,
       "lines": [
         {
           "lineStart": 4.472,
@@ -109,14 +112,7 @@
               "text": "："
             }
           ]
-        }
-      ],
-      "startTime": 4.472,
-      "endTime": 6.074,
-      "id": 1
-    },
-    {
-      "lines": [
+        },
         {
           "lineStart": 6.984,
           "lineEnd": 12.435,
@@ -245,7 +241,14 @@
               "text": "”"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startTime": 12.829,
+      "endTime": 26.225,
+      "lines": [
         {
           "lineStart": 12.829,
           "lineEnd": 13.489,
@@ -266,14 +269,7 @@
               "text": "："
             }
           ]
-        }
-      ],
-      "startTime": 6.984,
-      "endTime": 13.489,
-      "id": 2
-    },
-    {
-      "lines": [
+        },
         {
           "lineStart": 14.399,
           "lineEnd": 15.903,
@@ -538,10 +534,7 @@
             }
           ]
         }
-      ],
-      "startTime": 14.399,
-      "endTime": 26.225,
-      "id": 3
+      ]
     }
   ],
   "audioUrl": "/audio/jingangjing/chapter_22.mp3",
