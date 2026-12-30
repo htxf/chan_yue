@@ -23,6 +23,10 @@
   --font-serif: 'Noto Serif SC', 'SimSun', 'PMingLiU', serif;
   --font-display: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
   --font-pinyin: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* 顶部固定层联动高度单一真理来源 */
+  --wechat-banner-h: 0px;
+  --topbar-safe-pad: env(safe-area-inset-top, 0px);
 }
 
 /* ===== 全局基础 ===== */

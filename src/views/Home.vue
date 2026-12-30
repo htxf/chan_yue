@@ -140,7 +140,7 @@ function goToBook(item) {
 <style scoped>
 .home-container {
   min-height: 100vh;
-  padding: 36px 20px calc(40px + env(safe-area-inset-bottom, 0px));
+  padding: calc(36px + var(--wechat-banner-h, 0px) + var(--topbar-safe-pad, env(safe-area-inset-top, 0px))) 20px calc(40px + env(safe-area-inset-bottom, 0px));
   max-width: 580px;
   margin: 0 auto;
   display: flex;
@@ -456,7 +456,7 @@ function goToBook(item) {
 
 @media (max-width: 640px) {
   .home-container {
-    padding: 30px 16px 40px;
+    padding: calc(30px + var(--wechat-banner-h, 0px) + var(--topbar-safe-pad, env(safe-area-inset-top, 0px))) 16px calc(40px + env(safe-area-inset-bottom, 0px));
   }
   .home-header {
     margin-bottom: 22px;

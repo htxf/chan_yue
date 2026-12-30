@@ -678,7 +678,7 @@ function handleToggle() {
 .sutra-view-container {
   width: 100%;
   min-height: 100vh;
-  padding: calc(var(--reader-topbar-h) + env(safe-area-inset-top, 0px)) 0 40px;
+  padding: calc(var(--wechat-banner-h, 0px) + var(--reader-topbar-h) + var(--topbar-safe-pad, env(safe-area-inset-top, 0px))) 0 40px;
   position: relative;
   z-index: 10;
 }
@@ -715,23 +715,22 @@ function handleToggle() {
 /* Top Navigation Bar & Buttons */
 .reader-topbar {
   position: fixed;
-  top: 0;
+  top: var(--wechat-banner-h, 0px);
   left: 0;
   right: 0;
   z-index: 100;
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: var(--topbar-safe-pad, env(safe-area-inset-top, 0px));
   background: var(--bg-primary);
   border-bottom: 1px solid transparent;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+  transition: top 0.25s ease,
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               opacity 0.25s ease,
               background-color 0.25s ease,
               border-color 0.25s ease;
 }
 
 .reader-topbar.is-scrolled {
-  background: rgba(10, 10, 15, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg-primary);
   border-bottom-color: rgba(212, 165, 116, 0.12);
 }
 
@@ -741,7 +740,7 @@ function handleToggle() {
 }
 
 .reader-topbar.is-hidden {
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - var(--wechat-banner-h, 0px)));
   opacity: 0;
   pointer-events: none;
 }

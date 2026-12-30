@@ -3,7 +3,7 @@
   磨砂玻璃效果，极简禅风设计
 -->
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onUnmounted } from 'vue'
 
 const props = defineProps({
   currentTime: Number,
@@ -27,6 +27,13 @@ watch(() => props.trafficNotice, (val) => {
     }, 6000)
   }
 }, { immediate: true })
+
+onUnmounted(() => {
+  if (noticeTimer) {
+    clearTimeout(noticeTimer)
+    noticeTimer = null
+  }
+})
 
 /** 格式化时间 mm:ss */
 function fmt(sec) {
@@ -101,7 +108,7 @@ function onProgressClick(e) {
 <style scoped>
 .audio-player-wrapper {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 32px);
@@ -110,7 +117,7 @@ function onProgressClick(e) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   pointer-events: none;
   transition: max-width 0.3s ease;
 }
@@ -133,12 +140,11 @@ function onProgressClick(e) {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  background: rgba(22, 19, 16, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  gap: 7px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgba(22, 19, 16, 0.94);
   border: 1px solid rgba(212, 165, 116, 0.25);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
@@ -150,9 +156,10 @@ function onProgressClick(e) {
 
 .traffic-text {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 11px;
+  font-size: 11.5px;
+  line-height: 1.4;
   color: var(--text-primary);
-  opacity: 0.88;
+  opacity: 0.9;
   letter-spacing: 0.2px;
 }
 
@@ -160,12 +167,18 @@ function onProgressClick(e) {
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
-  padding: 0 0 0 2px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 2px;
+  margin-right: -4px;
+  flex-shrink: 0;
+  touch-action: manipulation;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
 }
 
 .traffic-close-btn:hover {
@@ -310,9 +323,13 @@ function onProgressClick(e) {
 }
 
 @media (max-width: 640px) {
-  .audio-player {
+  .audio-player-wrapper {
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    width: calc(100% - 20px);
+    width: calc(100% - 24px);
+    gap: 10px;
+  }
+  .audio-player {
+    width: 100%;
     padding: 8px 12px;
     gap: 8px;
     border-radius: 28px;

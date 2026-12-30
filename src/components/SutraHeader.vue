@@ -108,13 +108,13 @@ const rawTitleText = computed(() => {
 
 <style scoped>
 .sutra-header {
-  padding: 28px 20px 22px;
+  padding: 44px 20px 22px;
   text-align: center;
   animation: headerFadeIn 1.2s ease both;
 }
 
 .sutra-header.is-subsequent {
-  padding: 24px 20px 20px;
+  padding: 40px 20px 20px;
 }
 
 /* 卷首全经总题 */
@@ -124,7 +124,7 @@ const rawTitleText = computed(() => {
   font-size: 24px;
   letter-spacing: 3px;
   color: var(--text-primary);
-  margin: 0 0 10px;
+  margin: 0 0 16px;
   line-height: 1.8;
   display: flex;
   justify-content: center;
@@ -148,7 +148,7 @@ const rawTitleText = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   padding: 0;
   background: transparent;
   border: none;
@@ -176,7 +176,7 @@ const rawTitleText = computed(() => {
 }
 
 .first-chapter-hero {
-  margin-top: 16px;
+  margin-top: 22px;
 }
 
 .chapter-hero-title ruby { margin: 0 3px; }
@@ -233,7 +233,7 @@ const rawTitleText = computed(() => {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .divider-line {
@@ -255,16 +255,18 @@ const rawTitleText = computed(() => {
 }
 
 @media (max-width: 640px) {
-  .sutra-header { padding: 24px 16px 18px; }
-  .sutra-header.is-subsequent { padding: 20px 16px 16px; }
-  .book-grand-title { font-size: 20px; letter-spacing: 2px; }
+  .sutra-header { padding: 40px 16px 18px; }
+  .sutra-header.is-subsequent { padding: 36px 16px 16px; }
+  .book-grand-title { font-size: 20px; letter-spacing: 2px; margin-bottom: 14px; }
+  .book-badge { margin-bottom: 14px; }
   .chapter-hero-title { font-size: 22px; letter-spacing: 2px; }
-  .first-chapter-hero { margin-top: 14px; }
+  .first-chapter-hero { margin-top: 20px; }
+  .divider { margin-top: 20px; }
 }
 
 @media (min-width: 1024px) {
-  .sutra-header { padding: 32px 24px 22px; }
-  .sutra-header.is-subsequent { padding: 26px 24px 18px; }
+  .sutra-header { padding: 48px 24px 22px; }
+  .sutra-header.is-subsequent { padding: 44px 24px 18px; }
   .chapter-hero-title { font-size: 32px; letter-spacing: 3.5px; }
   .chapter-hero-title rt { font-size: 13.5px; }
   .book-grand-title { font-size: 26px; letter-spacing: 3.5px; }
@@ -272,8 +274,8 @@ const rawTitleText = computed(() => {
 }
 
 @media (min-width: 1440px) {
-  .sutra-header { padding: 36px 28px 24px; }
-  .sutra-header.is-subsequent { padding: 30px 28px 20px; }
+  .sutra-header { padding: 54px 28px 24px; }
+  .sutra-header.is-subsequent { padding: 48px 28px 20px; }
   .chapter-hero-title { font-size: 36px; letter-spacing: 4px; }
   .chapter-hero-title rt { font-size: 15px; }
   .book-grand-title { font-size: 29px; letter-spacing: 4px; }
