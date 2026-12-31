@@ -110,13 +110,24 @@ const DIALOGUE_QUOTES = new Set(['“', '”', '‘', '’', '「', '」', '『'
 const LEADING_PUNCT = new Set(['（', '(', '[', '{', '《'])
 const TRAILING_PUNCT = new Set(['，', '。', '、', '：', '；', '？', '！', '）', ')', ']', '}', '》', '—', '…'])
 
+function getPunctClass(ch) {
+  if (ch === '，') return 'punct-comma'
+  if (ch === '、') return 'punct-enum'
+  if (ch === '。') return 'punct-period'
+  if (ch === '：' || ch === '；') return 'punct-colon'
+  if (ch === '！' || ch === '？') return 'punct-exclaim'
+  if (ch === '《' || ch === '（' || ch === '(' || ch === '[' || ch === '{') return 'punct-open'
+  if (ch === '》' || ch === '）' || ch === ')' || ch === ']' || ch === '}') return 'punct-close'
+  return 'punct-dash'
+}
+
 /**
  * 将行内字符与标点组合为不可拆分的字标物理单元 (GlyphUnit)
  */
 function getLineUnits(chars) {
   if (!chars || chars.length === 0) return []
   const units = []
-  let pendingLeading = ''
+  let pendingLeading = []
 
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i]
@@ -125,16 +136,17 @@ function getLineUnits(chars) {
 
     // 前置避尾标点：暂存并与下一个汉字绑定
     if (LEADING_PUNCT.has(t)) {
-      pendingLeading += t
+      pendingLeading.push({ text: t, cls: getPunctClass(t) })
       continue
     }
 
     // 后置避头标点：紧密粘合在上一个汉字后面
     if (TRAILING_PUNCT.has(t)) {
+      const token = { text: t, cls: getPunctClass(t) }
       if (units.length > 0) {
-        units[units.length - 1].trailing += t
+        units[units.length - 1].trailing.push(token)
       } else {
-        pendingLeading += t
+        pendingLeading.push(token)
       }
       continue
     }
@@ -143,17 +155,17 @@ function getLineUnits(chars) {
     units.push({
       char: c,
       leading: pendingLeading,
-      trailing: ''
+      trailing: []
     })
-    pendingLeading = ''
+    pendingLeading = []
   }
 
   // 极端纯标点兜底
-  if (units.length === 0 && pendingLeading) {
+  if (units.length === 0 && pendingLeading.length > 0) {
     units.push({
-      char: { text: pendingLeading },
-      leading: '',
-      trailing: ''
+      char: { text: pendingLeading.map(p => p.text).join('') },
+      leading: [],
+      trailing: []
     })
   }
 
@@ -178,8 +190,7 @@ function getLineChunks(chars) {
     const u = units[i]
     curChunk.push(u)
 
-    const trailing = u.trailing || ''
-    const hasBreakPunct = Array.from(trailing).some(ch => CHUNK_BREAK_PUNCT.has(ch))
+    const hasBreakPunct = u.trailing.some(p => CHUNK_BREAK_PUNCT.has(p.text))
 
     // 仅在遇到顿号、逗号、句号、分号、冒号、问号、感叹号等自然停顿，或极长无标点短语（>=16字）或行尾时切分
     if (hasBreakPunct || curChunk.length >= 16 || i === units.length - 1) {
@@ -260,14 +271,24 @@ const isVerse = computed(() => {
           :key="ui"
           class="sutra-glyph-unit"
         >
-          <span v-if="unit.leading" class="sutra-punct leading">{{ unit.leading }}</span>
+          <span
+            v-for="(p, pi) in unit.leading"
+            :key="`l-${pi}`"
+            class="sutra-punct leading"
+            :class="p.cls"
+          >{{ p.text }}</span>
           <span class="sutra-char-slot">
             <ruby v-if="unit.char.pinyin" class="sutra-char">
               {{ unit.char.text }}<rt>{{ unit.char.pinyin }}</rt>
             </ruby>
             <span v-else class="sutra-char">{{ unit.char.text }}</span>
           </span>
-          <span v-if="unit.trailing" class="sutra-punct trailing">{{ unit.trailing }}</span>
+          <span
+            v-for="(p, pi) in unit.trailing"
+            :key="`t-${pi}`"
+            class="sutra-punct trailing"
+            :class="p.cls"
+          >{{ p.text }}</span>
         </span>
       </span>
     </div>
@@ -278,6 +299,8 @@ const isVerse = computed(() => {
 /* ===== 段落容器 ===== */
 .sutra-paragraph {
   --sutra-char-size: 26px;
+  --sutra-slot-w: 1.38em;
+  --sutra-slot-pad: calc((var(--sutra-slot-w) - 1em) / 2);
   padding: 16px 8px;
   border-radius: 8px;
   transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
@@ -394,7 +417,7 @@ const isVerse = computed(() => {
   display: inline-flex;
   justify-content: center;
   align-items: baseline;
-  min-width: 1.38em;
+  min-width: var(--sutra-slot-w);
   font-size: var(--sutra-char-size);
   line-height: 1.2;
 }
@@ -448,37 +471,89 @@ const isVerse = computed(() => {
   flex-shrink: 0;
 }
 
-/* 标点光学微排印：OpenType 半角挤压 + 微边距，消除全角虚白 */
+/* 标点光学微排印：同字号、近字重、纯半角 halt，并按 CLReq 分级补偿活字槽半边留白 */
 .sutra-punct {
   font-family: 'Noto Serif SC', 'SimSun', serif;
-  font-size: calc(var(--sutra-char-size) * 0.88);
-  font-feature-settings: "halt" 1, "palt" 1;
-  color: var(--text-muted);
-  opacity: 0.78;
+  font-weight: 600;
+  font-size: var(--sutra-char-size);
+  font-feature-settings: "halt" 1;
+  color: rgba(242, 236, 226, 0.74);
   display: inline-block;
-  line-height: 1;
+  line-height: 1.2;
   transition: opacity 0.8s ease-in-out, color 0.8s ease-in-out;
 }
 
-.sutra-punct.leading {
-  margin-left: 0.08em;
-  margin-right: -0.04em;
+/* 顿号：轻停顿，紧跟前字、适度拉开后字 */
+.sutra-punct.punct-enum {
+  margin-left: calc(-1 * var(--sutra-slot-pad) + 0.04em);
+  margin-right: 0.08em;
 }
 
-.sutra-punct.trailing {
-  margin-left: -0.04em;
-  margin-right: 0.18em;
+/* 逗号：句内呼吸停顿 */
+.sutra-punct.punct-comma {
+  margin-left: calc(-1 * var(--sutra-slot-pad) + 0.04em);
+  margin-right: 0.16em;
+}
+
+/* 冒号 / 分号：总起与分合停顿 */
+.sutra-punct.punct-colon {
+  margin-left: calc(-1 * var(--sutra-slot-pad) + 0.08em);
+  margin-right: 0.22em;
+}
+
+/* 句号：句末完整停顿 */
+.sutra-punct.punct-period {
+  margin-left: calc(-1 * var(--sutra-slot-pad) + 0.04em);
+  margin-right: 0.26em;
+}
+
+/* 感叹号 / 问号：全高竖向标点，前留微隙防碰笔、后留句末呼吸 */
+.sutra-punct.punct-exclaim {
+  margin-left: calc(-1 * var(--sutra-slot-pad) + 0.12em);
+  margin-right: 0.26em;
+}
+
+/* 开闭书名号 / 括号：对称紧附被括正文 */
+.sutra-punct.punct-open {
+  margin-left: 0.14em;
+  margin-right: calc(-1 * var(--sutra-slot-pad) + 0.04em);
+}
+
+.sutra-punct.punct-close {
+  margin-left: calc(-1 * var(--sutra-slot-pad) + 0.04em);
+  margin-right: 0.14em;
+}
+
+.sutra-punct.punct-dash {
+  margin-left: 0.04em;
+  margin-right: 0.08em;
+}
+
+/* 连续后置标点挤压（如《金刚般若波罗蜜》，） */
+.sutra-punct.trailing + .sutra-punct.trailing {
+  margin-left: -0.06em;
+}
+
+/* 行尾标点归零右距，保证居中诗偈与禅听行视觉真正居中 */
+.sutra-semantic-chunk:last-child .sutra-glyph-unit:last-child .sutra-punct.trailing:last-child {
+  margin-right: 0;
 }
 
 .sutra-line.line-active .sutra-punct {
   color: var(--gold-muted);
-  opacity: 0.85;
+  opacity: 0.92;
+}
+
+.sutra-line.line-dim .sutra-punct {
+  color: var(--text-muted);
+  opacity: 0.72;
 }
 
 /* ===== 移动端 ===== */
 @media (max-width: 640px) {
   .sutra-paragraph {
     --sutra-char-size: 20px;
+    --sutra-slot-w: 1.46em;
     padding: 10px 4px;
   }
   .sutra-paragraph.mode-reading:not(.is-verse) {
@@ -494,7 +569,6 @@ const isVerse = computed(() => {
   }
   .sutra-paragraph.mode-listening .sutra-line,
   .sutra-paragraph.is-verse .sutra-line { gap: 3px 0; line-height: 2.1; }
-  .sutra-char-slot { min-width: 1.46em; }
   .sutra-char rt { font-size: 8.5px; letter-spacing: -0.04em; padding-bottom: 2px; }
 }
 

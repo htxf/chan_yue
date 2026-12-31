@@ -129,7 +129,7 @@ def wait_reader_ready(page, url):
 def check_reading_matrix(browser, failures):
     print("[1/4] Reading mode matrix (360x780, 390x844, 1280x800)")
     viewports = [(360, 780), (390, 844), (1280, 800)]
-    routes = ["/", "/jingangjing/chapter_1", "/jingangjing/chapter_3", "/xinjing/chapter_1", "/dizangjing/chapter_12"]
+    routes = ["/", "/jingangjing/chapter_1", "/jingangjing/chapter_3", "/jingangjing/chapter_13", "/xinjing/chapter_1", "/dizangjing/chapter_12"]
 
     for w, h in viewports:
         ctx = browser.new_context(viewport={"width": w, "height": h})
@@ -189,6 +189,100 @@ def check_reading_matrix(browser, failures):
                         assert_cond(failures, f"{tag} ch3 btn-to-badge>=42", btn_gap >= 42, f"gap={btn_gap:.1f}")
                 tb_gap = m["badgeTop"] - m["tbBottom"]
                 assert_cond(failures, f"{tag} ch3 topbar-to-badge>=30", tb_gap >= 30, f"gap={tb_gap:.1f}")
+
+                pm = page.evaluate(
+                    """() => {
+                      const puncts = [...document.querySelectorAll('.sutra-punct')];
+                      const sampleChar = document.querySelector('.sutra-char');
+                      const charFs = parseFloat(getComputedStyle(sampleChar).fontSize);
+                      let sizeMismatch = null;
+                      let lightWeight = null;
+                      let prevOverlap = null;
+                      let nextOverlap = null;
+                      for (const p of puncts) {
+                        const cs = getComputedStyle(p);
+                        const fs = parseFloat(cs.fontSize);
+                        if (Math.abs(fs - charFs) >= 0.5 && !sizeMismatch) {
+                          sizeMismatch = `${p.textContent}: ${fs} vs ${charFs}`;
+                        }
+                        if (parseInt(cs.fontWeight, 10) < 600 && !lightWeight) {
+                          lightWeight = `${p.textContent}: ${cs.fontWeight}`;
+                        }
+                        if (p.classList.contains('trailing')) {
+                          const pr = p.getBoundingClientRect();
+                          const unit = p.closest('.sutra-glyph-unit');
+                          const prevEl = unit?.querySelector('.sutra-char');
+                          if (prevEl && !p.previousElementSibling?.classList.contains('trailing')) {
+                            const cr = prevEl.getBoundingClientRect();
+                            if (pr.left < cr.right - 2 && !prevOverlap) {
+                              prevOverlap = `${p.textContent} left=${pr.left.toFixed(1)} prevRight=${cr.right.toFixed(1)}`;
+                            }
+                          }
+                          const allUnits = [...unit.closest('.sutra-line').querySelectorAll('.sutra-glyph-unit')];
+                          const ui = allUnits.indexOf(unit);
+                          const nextUnit = ui >= 0 && ui + 1 < allUnits.length ? allUnits[ui + 1] : null;
+                          const nextChar = nextUnit?.querySelector('.sutra-char');
+                          if (nextChar) {
+                            const nr = nextChar.getBoundingClientRect();
+                            if (Math.abs(nr.top - pr.top) < 12 && nr.left < pr.right - 1 && !nextOverlap) {
+                              nextOverlap = `${p.textContent} right=${pr.right.toFixed(1)} nextLeft=${nr.left.toFixed(1)}`;
+                            }
+                          }
+                        }
+                      }
+                      return { count: puncts.length, sizeMismatch, lightWeight, prevOverlap, nextOverlap };
+                    }"""
+                )
+                assert_cond(failures, f"{tag} ch3 punct-size-matches-char", pm["count"] > 0 and not pm["sizeMismatch"], f"got {pm}")
+                assert_cond(failures, f"{tag} ch3 punct-weight>=600", not pm["lightWeight"], f"got {pm}")
+                assert_cond(failures, f"{tag} ch3 punct-no-prev-overlap", not pm["prevOverlap"], f"got {pm}")
+                assert_cond(failures, f"{tag} ch3 punct-no-next-overlap", not pm["nextOverlap"], f"got {pm}")
+
+            elif route == "/jingangjing/chapter_13":
+                bm = page.evaluate(
+                    """() => {
+                      const puncts = [...document.querySelectorAll('.sutra-punct')];
+                      const hasOpen = puncts.some(p => p.textContent === '《');
+                      const hasClose = puncts.some(p => p.textContent === '》');
+                      const sampleChar = document.querySelector('.sutra-char');
+                      const charFs = parseFloat(getComputedStyle(sampleChar).fontSize);
+                      let sizeMismatch = null;
+                      let prevOverlap = null;
+                      let nextOverlap = null;
+                      for (const p of puncts) {
+                        const fs = parseFloat(getComputedStyle(p).fontSize);
+                        if (Math.abs(fs - charFs) >= 0.5 && !sizeMismatch) {
+                          sizeMismatch = `${p.textContent}: ${fs} vs ${charFs}`;
+                        }
+                        if (p.classList.contains('trailing')) {
+                          const pr = p.getBoundingClientRect();
+                          const unit = p.closest('.sutra-glyph-unit');
+                          const prevEl = unit?.querySelector('.sutra-char');
+                          if (prevEl && !p.previousElementSibling?.classList.contains('trailing')) {
+                            const cr = prevEl.getBoundingClientRect();
+                            if (pr.left < cr.right - 2 && !prevOverlap) {
+                              prevOverlap = `${p.textContent} left=${pr.left.toFixed(1)} prevRight=${cr.right.toFixed(1)}`;
+                            }
+                          }
+                          const allUnits = [...unit.closest('.sutra-line').querySelectorAll('.sutra-glyph-unit')];
+                          const ui = allUnits.indexOf(unit);
+                          const nextUnit = ui >= 0 && ui + 1 < allUnits.length ? allUnits[ui + 1] : null;
+                          const nextChar = nextUnit?.querySelector('.sutra-char');
+                          if (nextChar) {
+                            const nr = nextChar.getBoundingClientRect();
+                            if (Math.abs(nr.top - pr.top) < 12 && nr.left < pr.right - 1 && !nextOverlap) {
+                              nextOverlap = `${p.textContent} right=${pr.right.toFixed(1)} nextLeft=${nr.left.toFixed(1)}`;
+                            }
+                          }
+                        }
+                      }
+                      return { hasOpen, hasClose, sizeMismatch, prevOverlap, nextOverlap };
+                    }"""
+                )
+                assert_cond(failures, f"{tag} ch13 book-title-marks-present", bm["hasOpen"] and bm["hasClose"], f"got {bm}")
+                assert_cond(failures, f"{tag} ch13 punct-size-matches-char", not bm["sizeMismatch"], f"got {bm}")
+                assert_cond(failures, f"{tag} ch13 punct-no-prev-overlap", not bm["prevOverlap"], f"got {bm}")
+                assert_cond(failures, f"{tag} ch13 punct-no-next-overlap", not bm["nextOverlap"], f"got {bm}")
 
             elif route == "/jingangjing/chapter_1":
                 m = page.evaluate(
